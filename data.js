@@ -40,7 +40,7 @@ window.WEDDING_CONFIG = {
   displayDateID: "Senin, 14 Desember 2026",
   displayDateBatak: "Ari Senin, 14 Desember 2026",
 
-  heroPhoto: "assets/rumah-gorga.jpg",
+  heroPhoto: "assets/couple-hero.jpg",
   coverBgPhoto: "assets/rumah-bolon.jpg",
 
   scripture: {
@@ -50,21 +50,6 @@ window.WEDDING_CONFIG = {
   },
 
   events: [
-    {
-      key: "martumpol",
-      badgeID: "Ikat Janji Nikah",
-      badgeBatak: "Ulaon Marpadan",
-      titleID: "Martumpol",
-      titleBatak: "Martumpol",
-      dateID: "Sabtu, 5 Desember 2026",
-      dateBatak: "Ari Sabtu, 5 Desember 2026",
-      time: "10.00 WIB – Selesai",
-      venue: "Gereja HKBP Sudirman",
-      address: "Jl. Jend. Sudirman Kav. 45, Jakarta Pusat",
-      mapUrl: "https://maps.google.com/?q=HKBP+Sudirman+Jakarta",
-      dresscodeID: "Kemeja putih / Kebaya & selendang Ulos",
-      dresscodeBatak: "Baju nabontar / Kebaya & Ulos"
-    },
     {
       key: "pamasumasuon",
       badgeID: "Pemberkatan Kudus",
@@ -179,13 +164,13 @@ window.WEDDING_CONFIG = {
     accounts: [
       {
         bank: "BCA",
-        accountNumber: "5210 8842 9103",
+        accountNumber: "xxxx xxxx xxxx",
         accountHolder: "Daud Hamonangan Simatupang",
         note: "Tumpak / Kado Pernikahan"
       },
       {
         bank: "Bank Mandiri",
-        accountNumber: "1240 0093 4812 7",
+        accountNumber: "xxxx xxxx xxxx x",
         accountHolder: "Wati Benria Sinamora",
         note: "Tanda Kasih Mempelai"
       }

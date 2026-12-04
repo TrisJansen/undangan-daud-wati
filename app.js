@@ -62,12 +62,12 @@
 
     const showcaseSlot = document.getElementById("showcase-photo-slot");
     if (showcaseSlot && cfg.heroPhoto) {
-      showcaseSlot.innerHTML = `<img src="${escapeHTML(cfg.heroPhoto)}" alt="Rumah Bolon dan Gorga Batak Toba di Samosir" />`;
+      showcaseSlot.innerHTML = `<img src="${escapeHTML(cfg.heroPhoto)}" alt="Daud dan Wati dalam balutan Ulos Batak Toba" />`;
     }
 
     const mobileHeroSlot = document.getElementById("mobile-hero-photo");
     if (mobileHeroSlot && cfg.heroPhoto) {
-      mobileHeroSlot.innerHTML = `<img src="${escapeHTML(cfg.heroPhoto)}" alt="Rumah Bolon dan Gorga Batak Toba di Samosir" />`;
+      mobileHeroSlot.innerHTML = `<img src="${escapeHTML(cfg.heroPhoto)}" alt="Daud dan Wati dalam balutan Ulos Batak Toba" />`;
     }
 
     document.querySelectorAll(".gorga-divider-slot").forEach((slot) => {
