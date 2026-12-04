@@ -195,23 +195,10 @@
       wishTextarea.placeholder = copy.wishText;
     }
 
-    // 1. Story Timeline
-    const timelineEl = document.getElementById("story-timeline");
-    if (timelineEl) {
-      timelineEl.innerHTML = cfg.loveStory
-        .map(
-          (item) => `
-          <article class="story-item reveal is-visible">
-            <div class="story-meta">
-              <span class="story-step">${escapeHTML(item.step)}</span>
-              <span class="story-year">${escapeHTML(item.year)}</span>
-            </div>
-            <h3 class="story-title">${escapeHTML(isBatak ? item.titleBatak : item.titleID)}</h3>
-            <p class="story-desc">${escapeHTML(isBatak ? item.descBatak : item.descID)}</p>
-          </article>
-        `
-        )
-        .join("");
+    // 1. Story Quote
+    const storyQuoteEl = document.getElementById("story-quote-text");
+    if (storyQuoteEl && cfg.storyQuote) {
+      storyQuoteEl.textContent = isBatak ? cfg.storyQuote.batak : cfg.storyQuote.id;
     }
 
     // 2. Events Stack
@@ -257,25 +244,7 @@
         .join("");
     }
 
-    // 3. Dalihan Na Tolu
-    const dalihanEl = document.getElementById("dalihan-grid");
-    if (dalihanEl) {
-      dalihanEl.innerHTML = cfg.dalihanNaTolu
-        .map(
-          (pillar) => `
-          <article class="dalihan-card reveal is-visible">
-            <h3>${escapeHTML(pillar.pillar)}</h3>
-            <p class="dalihan-meaning">${escapeHTML(isBatak ? pillar.meaningBatak : pillar.meaningID)}</p>
-            <ul class="dalihan-list">
-              ${pillar.groups.map((grp) => `<li>${escapeHTML(grp)}</li>`).join("")}
-            </ul>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    // 4. Gift Cards & Address
+    // 3. Gift Cards & Address
     const giftGrid = document.getElementById("gift-cards-grid");
     if (giftGrid) {
       giftGrid.innerHTML = cfg.gifts.accounts

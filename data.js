@@ -18,7 +18,7 @@ window.WEDDING_CONFIG = {
       father: "Bapak Ganda Simamora",
       mother: "Ibu Lidia Simanullang",
       origin: "Keluarga Parboru",
-      instagram: "@watisinamora",
+      instagram: "@wa.smr",
       photoUrl: "assets/bride-wati.jpg"
     },
     groom: {
@@ -31,7 +31,7 @@ window.WEDDING_CONFIG = {
       father: "Bapak Marokker Simatupang",
       mother: "Ibu Delima Simanjuntak",
       origin: "Keluarga Paranak",
-      instagram: "@daudsimatupang",
+      instagram: "@daudsimatupang21",
       photoUrl: "assets/groom-daud.jpg"
     }
   },
@@ -92,73 +92,10 @@ window.WEDDING_CONFIG = {
     liveStreamLabelBatak: "Siaran Langsung Pamasumasuon"
   },
 
-  loveStory: [
-    {
-      step: "01",
-      year: "2022",
-      titleID: "Pertemuan Pertama",
-      titleBatak: "Parmulaan Pajumpang",
-      descID: "Berawal dari perjumpaan sederhana di kegiatan persekutuan pemuda. Percakapan hangat tentang keluarga dan kampung halaman perlahan menumbuhkan rasa saling peduli.",
-      descBatak: "Pajumpang di ulaon Naposobulung. Sian manghatai taringot tu bona pasogit dohot keluarga, lam tubu ma holong ni roha."
-    },
-    {
-      step: "02",
-      year: "2024",
-      titleID: "Saling Mengenal Lebih Dekat",
-      titleBatak: "Marsitandaan di Bagasan Roha",
-      descID: "Melangkah bersama mengajarkan kami arti kesabaran, saling menguatkan dalam doa, dan mengenal kedua keluarga besar dengan penuh kehangatan.",
-      descBatak: "Mardalan rap mangajari hami marbenget ni roha, marsiurupan di tangiang, jala mananda keluarga sian dua pihak."
-    },
-    {
-      step: "03",
-      year: "2026",
-      titleID: "Marhusip & Marhata Sinamot",
-      titleBatak: "Marhusip & Marhata Sinamot",
-      descID: "Keluarga besar Paranak (Simatupang) dan Parboru (Simamora) duduk bersama dalam musyawarah adat, menyepakati langkah menuju pemberkatan kudus.",
-      descBatak: "Pungu ma keluarga besar Paranak (Simatupang) dohot Parboru (Simamora) di bagasan hasadaon ni Dalihan Na Tolu."
-    },
-    {
-      step: "04",
-      year: "Des 2026",
-      titleID: "Pemberkatan & Ulaon Unjuk",
-      titleBatak: "Pamasumasuon & Ulaon Unjuk",
-      descID: "Dengan rendah hati kami memohon doa restu dan ulos kasih dari orang tua, Hula-hula, Tulang, Dongan Tubu, Boru, serta seluruh sahabat.",
-      descBatak: "Dibagasan serep ni roha, mangido tangiang pasupasu dohot Ulos holong sian natua-tua, Hula-hula, Tulang, dohot sude sisolhot."
-    }
-  ],
-
-  dalihanNaTolu: [
-    {
-      pillar: "Hula-hula & Tulang",
-      meaningID: "Pihak pemberi berkat dari garis ibu & istri",
-      meaningBatak: "Mata ni ari binsar sipasahat pasupasu",
-      groups: [
-        "Raja ni Hula-hula: Kel. Besar Marga Simanjuntak",
-        "Raja ni Hula-hula: Kel. Besar Marga Simanullang",
-        "Tulang & Bona Tulang Keluarga Paranak & Parboru"
-      ]
-    },
-    {
-      pillar: "Dongan Tubu & Sabutuha",
-      meaningID: "Saudara semarga & punguan se-asal",
-      meaningBatak: "Haha anggi na marsihaholongan",
-      groups: [
-        "Punguan Pomparan Ompu Raja Simatupang",
-        "Punguan Pomparan Raja Simamora & Boruna",
-        "Keluarga Besar Paranak & Parboru"
-      ]
-    },
-    {
-      pillar: "Boru, Bere & Ale-ale",
-      meaningID: "Saudara pihak menantu, keponakan & sahabat",
-      meaningBatak: "Boru hasian, bere, ibebere dohot dongan sahuta",
-      groups: [
-        "Raja ni Boru & Bere Simatupang / Simamora",
-        "Naposobulung HKBP & Rekan Seperjuangan",
-        "Sahabat Kerja & Tetangga Sahuta"
-      ]
-    }
-  ],
+  storyQuote: {
+    id: "Tidak ada yang spesial dalam cerita kami. Tapi kami sangat spesial untuk satu sama lain. Dan Kami bersyukur, dipertemukan Tuhan di waktu terbaik. Kini kami menanti hari istimewa kami.",
+    batak: "Ndang adong na marimbar di barita nami. Alai mansai arga do hami sada tu sada. Jala mandok mauliate do hami, dipajumpang Tuhan di tingki na dumenggan. Nuaeng managam ari na marmulia i ma hami."
+  },
 
   gifts: {
     accounts: [
@@ -177,7 +114,7 @@ window.WEDDING_CONFIG = {
     ],
     shippingAddress: {
       recipient: "Daud Hamonangan Simatupang & Wati Benria Sinamora",
-      phone: "+62 812-8800-1927",
+      phone: "+62 xxx-xxxx-xxxx",
       address: "Jl. Cempaka Putih Tengah XVII No. 18, Jakarta Pusat 10510"
     }
   },
@@ -220,7 +157,6 @@ window.I18N_COPY = {
     brideTag: "Parboru • Mempelai Wanita",
     groomTag: "Paranak • Mempelai Pria",
     storyHeading: "Jejak Perjalanan",
-    storySub: "Dari perjumpaan sederhana menuju ikatan suci di hadapan Tuhan dan keluarga",
     countdownHeading: "Menuju Hari Bahagia",
     days: "Hari",
     hours: "Jam",
@@ -232,8 +168,6 @@ window.I18N_COPY = {
     seeLocation: "Buka Peta",
     dresscodeLabel: "Busana:",
     venueHeading: "Lokasi Pesta Adat",
-    dalihanHeading: "Turut Mengundang • Dalihan Na Tolu",
-    dalihanSub: "Somba Marhula-hula, Elek Marboru, Manat Mardongan Tubu",
     rsvpHeading: "Konfirmasi Kehadiran (RSVP)",
     rsvpSub: "Mohon kesediaan Bapak/Ibu/Saudara/i mengisi konfirmasi kehadiran untuk kelancaran penyambutan dan acara adat.",
     rsvpName: "Nama Lengkap & Marga/Boru",
@@ -277,8 +211,7 @@ window.I18N_COPY = {
     coupleSub: "Pinadomu di bagasan holong ni Tuhan dohot ruhut ni adat Batak Toba",
     brideTag: "Boru Hasian • Oroan (Parboru)",
     groomTag: "Anak Pangoli • Pangoli (Paranak)",
-    storyHeading: "Pardalanan Holong",
-    storySub: "Barita pardalanan sian pajumpang sahat tu bagas joro ni Debata",
+    storyHeading: "Barita Nami",
     countdownHeading: "Managam Ari Pesta",
     days: "Ari",
     hours: "Jom",
@@ -290,8 +223,6 @@ window.I18N_COPY = {
     seeLocation: "Ida Peta",
     dresscodeLabel: "Pakean:",
     venueHeading: "Inganan ni Ulaon Unjuk",
-    dalihanHeading: "Dohot Manggokhon • Dalihan Na Tolu",
-    dalihanSub: "Somba Marhula-hula, Elek Marboru, Manat Mardongan Tubu",
     rsvpHeading: "Paboa Haroro (RSVP)",
     rsvpSub: "Dipangido roha nami asa dipaboa hamu haroro muna laho paradehon inganan dohot sipanganon.",
     rsvpName: "Goar Gok dohot Marga/Boru",
