@@ -42,7 +42,6 @@ window.WEDDING_CONFIG = {
 
   heroPhoto: "assets/rumah-gorga.jpg",
   coverBgPhoto: "assets/rumah-bolon.jpg",
-  gorgaMedallion: "assets/gorga-medallion.png",
 
   scripture: {
     ref: "Kolose 3 : 14",
@@ -224,7 +223,7 @@ window.WEDDING_CONFIG = {
 
 window.I18N_COPY = {
   id: {
-    coverKicker: "GOKHON DOHOT JOU-JOU",
+    coverKicker: "Gokhon dohot Jou-jou",
     coverGuestPrefix: "Kepada Yth. Bapak/Ibu/Saudara/i",
     coverGuestDefault: "Keluarga Besar & Sahabat Terkasih",
     openBtn: "Buka Undangan",
@@ -282,7 +281,7 @@ window.I18N_COPY = {
     navWishes: "Ucapan"
   },
   batak: {
-    coverKicker: "GOKHON DOHOT JOU-JOU",
+    coverKicker: "Gokhon dohot Jou-jou",
     coverGuestPrefix: "Mandapothon Na Pinarsangapan",
     coverGuestDefault: "Raja ni Hula-hula, Dongan Tubu & Boru",
     openBtn: "Buka Gokhon",

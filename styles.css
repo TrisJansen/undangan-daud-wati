@@ -196,26 +196,31 @@ body.cover-locked {
   box-shadow: var(--shadow-deep);
 }
 
-.cover-crest {
-  width: 72px;
-  height: 72px;
+.gokhon-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   margin: 0 auto 14px;
+  max-width: 340px;
 }
 
-.cover-crest img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
+.gokhon-emblem::before,
+.gokhon-emblem::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176, 124, 41, 0.7), transparent);
 }
 
-.cover-kicker {
-  margin: 0 0 8px;
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
-  color: var(--bg-crimson);
+.gokhon-emblem-text {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--bg-crimson);
+  white-space: nowrap;
 }
 
 .cover-names {
@@ -623,18 +628,6 @@ body.cover-locked {
   padding: 34px 24px;
   text-align: center;
   box-shadow: var(--shadow-soft);
-}
-
-.hero-crest-slot {
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 12px;
-}
-
-.hero-crest-slot img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .section-eyebrow {
@@ -1519,16 +1512,13 @@ body.cover-locked {
   border-top: 2px solid var(--brass);
 }
 
-.footer-crest {
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 12px;
-}
-
-.footer-crest img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.footer-gokhon {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  color: var(--brass-light);
 }
 
 .footer-quote {

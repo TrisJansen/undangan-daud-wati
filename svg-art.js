@@ -41,7 +41,6 @@ window.BATAK_SVG = {
   createMonogramSeal(letter, marga) {
     return `
       <div class="monogram-seal" aria-label="Segel Monogram ${letter}">
-        <img src="assets/gorga-medallion.png" alt="" class="seal-gorga-bg" aria-hidden="true" />
         <div class="seal-center">
           <span class="seal-letter">${letter}</span>
           <span class="seal-marga">${marga}</span>
