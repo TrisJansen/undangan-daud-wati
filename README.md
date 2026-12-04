@@ -2,9 +2,9 @@
 
 Undangan digital pernikahan **Daud Hamonangan Simatupang, SP** & **Wati Benria Sinamora, SE** (*Senin, 14 Desember 2026*).
 
-## Halaman
+## Route Halaman
 - `/` (`index.html`) — Halaman undangan utama untuk tamu (mendukung `?to=Nama+Tamu`).
-- `/buat-link` (`buat-link.html`) — Halaman khusus pemilik acara ber-PIN untuk membuat tautan personal & pesan WhatsApp.
+- `/kirim` atau `/pengantin` atau `/buat-link` (`buat-link.html`) — Halaman khusus pengantin & pemilik acara ber-PIN (`141226`) untuk membuat tautan personal (satuan maupun daftar banyak tamu sekaligus) dan mengirim undangan via WhatsApp.
 
 ## Kustomisasi
-Seluruh data mempelai, orang tua, tanggal, acara, rekening, dan `ownerPin` dapat diubah di `data.js`.
+Seluruh data mempelai, orang tua, tanggal, acara, lagu, rekening, dan `ownerPin` dapat diubah di `data.js`.

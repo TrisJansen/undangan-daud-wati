@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akses Pemilik Acara — Pembuat Link Tamu</title>
+  <title>Kirim Undangan — Daud &amp; Wati</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236e141e'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23e4bf74' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23fbf7ee'%3ED%26W%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,18 +17,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px 18px;
+      padding: 28px 16px 48px;
       background: linear-gradient(180deg, #f1e7d5 0%, #fbf7ee 100%);
     }
     .owner-card {
       width: 100%;
-      max-width: 540px;
+      max-width: 660px;
       background: #fffdf8;
       border: 1.5px solid #b07c29;
       outline: 1px solid rgba(110, 20, 30, 0.2);
       outline-offset: -8px;
       border-radius: 16px;
-      padding: 34px 26px;
+      padding: 32px 24px;
       box-shadow: 0 18px 44px rgba(42, 24, 20, 0.1);
     }
     .owner-gokhon {
@@ -37,7 +37,7 @@
     }
     .owner-head {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .owner-head p {
       margin: 6px 0 0;
@@ -53,9 +53,88 @@
       font-size: 0.84rem;
       font-weight: 600;
     }
+    .owner-top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .link-back {
+      color: var(--bg-crimson);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .link-back:hover {
+      text-decoration: underline;
+    }
+    .btn-lock {
+      background: transparent;
+      border: 1px solid rgba(110, 20, 30, 0.3);
+      color: var(--bg-crimson);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 8px;
+      background: #f1e7d5;
+      margin-bottom: 18px;
+    }
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: #6e141e;
+      color: #fbf7ee;
+    }
+    .msg-lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-toggle {
+      display: inline-flex;
+      border: 1px solid rgba(110, 20, 30, 0.25);
+      border-radius: 999px;
+      padding: 2px;
+      background: #fff;
+    }
+    .pill-toggle button {
+      border: 0;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .pill-toggle button.active {
+      background: #6e141e;
+      color: #fbf7ee;
+    }
     .preview-box {
-      margin: 12px 0;
-      padding: 12px 14px;
+      margin: 6px 0 0;
+      padding: 11px 13px;
       border-radius: 6px;
       background: #f5ede0;
       border: 1px dashed rgba(110, 20, 30, 0.3);
@@ -78,38 +157,97 @@
     .action-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      margin-top: 8px;
     }
-    @media (min-width: 480px) {
+    @media (min-width: 520px) {
       .action-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
       }
     }
-    .owner-top-actions {
+    .btn-wa-green {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 14px;
+      border-radius: 6px;
+      border: 0;
+      background: #1a6e3d;
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-wa-green:hover {
+      background: #145830;
+    }
+    .preview-link-row {
+      margin-top: 8px;
+      text-align: center;
+    }
+    .preview-link-row a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--bg-crimson);
+      text-decoration: underline;
+    }
+    .batch-results {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .batch-item {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(110, 20, 30, 0.16);
+      background: #fbf7ee;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .batch-item-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
-      font-size: 0.8rem;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .link-back {
+    .batch-item-head strong {
       color: var(--bg-crimson);
+      font-size: 0.92rem;
+    }
+    .batch-item-url {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+    .batch-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-xs {
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.75rem;
       font-weight: 600;
+      border: 1px solid rgba(110, 20, 30, 0.28);
+      background: #fff;
+      color: var(--bg-crimson);
+      cursor: pointer;
       text-decoration: none;
     }
-    .link-back:hover {
-      text-decoration: underline;
-    }
-    .btn-lock {
-      background: transparent;
-      border: 1px solid rgba(110, 20, 30, 0.3);
-      color: var(--bg-crimson);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
+    .btn-xs-primary {
+      background: var(--bg-crimson);
+      color: #fbf7ee;
+      border-color: var(--bg-crimson);
     }
   </style>
 </head>
@@ -125,9 +263,9 @@
       <!-- 1. PIN GATE -->
       <div id="pin-gate">
         <div class="owner-head">
-          <p class="section-eyebrow">AKSES KHUSUS PEMILIK ACARA</p>
-          <h1 class="section-title" style="color: var(--bg-crimson); font-size: 2rem;">Pembuat Link Tamu</h1>
-          <p>Masukkan PIN pemilik acara untuk membuat tautan undangan personal dan pesan WhatsApp.</p>
+          <p class="section-eyebrow">AKSES KHUSUS PENGANTIN &amp; PEMILIK ACARA</p>
+          <h1 class="section-title" style="color: var(--bg-crimson); font-size: 2rem;">Generator Link Tamu</h1>
+          <p>Masukkan PIN pemilik acara untuk membuat tautan undangan personal &amp; pesan WhatsApp.</p>
         </div>
 
         <form id="pin-form" class="editorial-form">
@@ -135,46 +273,81 @@
             <label for="owner-pin-input">PIN Pemilik Acara</label>
             <input id="owner-pin-input" type="password" inputmode="numeric" required autocomplete="off" placeholder="Masukkan PIN..." />
           </div>
-          <button type="submit" class="btn-crimson-full">Buka Akses Pemilik</button>
+          <button type="submit" class="btn-crimson-full">Buka Generator Undangan</button>
           <div id="pin-error" class="pin-error" hidden>PIN tidak sesuai. Silakan periksa kembali PIN di data.js.</div>
         </form>
       </div>
 
-      <!-- 2. OWNER LINK GENERATOR (UNLOCKED AFTER PIN) -->
+      <!-- 2. OWNER LINK GENERATOR -->
       <div id="owner-studio" hidden>
         <div class="owner-top-actions">
-          <a href="./" class="link-back">&larr; Lihat Halaman Undangan</a>
+          <a href="/" id="back-to-invite" class="link-back">&larr; Buka Halaman Undangan</a>
           <button type="button" id="lock-studio-btn" class="btn-lock">Kunci Sesi</button>
         </div>
 
-        <div class="owner-head" style="margin-bottom: 18px;">
-          <p class="section-eyebrow">STUDIO PEMILIK ACARA</p>
-          <h1 class="section-title" style="color: var(--bg-crimson); font-size: 1.9rem;">Buat Tautan Undangan Tamu</h1>
-          <p>Ketik nama tamu atau keluarga untuk menghasilkan tautan personal dan pengantar WhatsApp.</p>
+        <div class="owner-head" style="margin-bottom: 16px;">
+          <p class="section-eyebrow">STUDIO PENGANTIN • DAUD &amp; WATI</p>
+          <h1 class="section-title" style="color: var(--bg-crimson); font-size: 1.9rem;">Buat &amp; Kirim Link Undangan</h1>
+          <p>Isi nama tamu tujuan untuk membuat link khusus serta pesan pengantar WhatsApp.</p>
         </div>
 
-        <div class="editorial-form">
-          <div class="field">
-            <label for="guest-input">Nama Tamu / Keluarga</label>
-            <input id="guest-input" type="text" placeholder="Contoh: Kel. Op. Doli Siregar" />
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="single" role="tab" aria-selected="true">Satu Tamu</button>
+          <button type="button" class="mode-tab" data-mode="batch" role="tab" aria-selected="false">Banyak Tamu Sekaligus</button>
+        </div>
+
+        <!-- MODE A: SINGLE GUEST -->
+        <div id="panel-single" class="editorial-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="guest-input">Nama Tamu / Keluarga Tujuan</label>
+              <input id="guest-input" type="text" placeholder="Contoh: Kel. Op. Doli Siregar" />
+            </div>
+            <div class="field">
+              <label for="guest-wa-input">Nomor WhatsApp Tamu (Opsional)</label>
+              <input id="guest-wa-input" type="tel" placeholder="Contoh: 081234567890" />
+            </div>
           </div>
 
           <div>
-            <strong style="font-size: 0.8rem; color: var(--ink);">Tautan Undangan Personal:</strong>
+            <strong style="font-size: 0.8rem; color: var(--ink);">Link Undangan Khusus Tamu:</strong>
             <div class="preview-box">
               <code id="url-output"></code>
+            </div>
+            <div class="preview-link-row">
+              <a id="preview-guest-link" href="./" target="_blank" rel="noopener noreferrer">Buka Pratinjau Undangan Tamu &rarr;</a>
             </div>
           </div>
 
           <div class="field">
-            <label for="wa-message">Pratinjau Pesan WhatsApp</label>
+            <div class="msg-lang-bar" style="margin-bottom: 6px;">
+              <label for="wa-message" style="margin: 0;">Pesan Pengantar WhatsApp</label>
+              <div class="pill-toggle" role="group" aria-label="Bahasa Pesan WhatsApp">
+                <button type="button" class="wa-lang-btn active" data-walang="id">Indonesia</button>
+                <button type="button" class="wa-lang-btn" data-walang="batak">Batak Toba</button>
+              </div>
+            </div>
             <textarea id="wa-message" class="wa-preview" rows="8"></textarea>
           </div>
 
           <div class="action-grid">
-            <button type="button" id="copy-url-btn" class="btn-outline-crimson" style="justify-content: center;">Salin Link Saja</button>
-            <button type="button" id="copy-wa-btn" class="btn-crimson-full">Salin Pesan WhatsApp</button>
+            <button type="button" id="copy-url-btn" class="btn-outline-crimson" style="justify-content: center;">Salin Link</button>
+            <button type="button" id="copy-wa-btn" class="btn-crimson-full">Salin Pesan</button>
+            <a id="send-wa-direct" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-green">Kirim via WhatsApp</a>
           </div>
+        </div>
+
+        <!-- MODE B: BATCH MULTIPLE GUESTS -->
+        <div id="panel-batch" class="editorial-form" hidden>
+          <div class="field">
+            <label for="batch-input">Daftar Nama Tamu (1 baris = 1 tamu/keluarga)</label>
+            <textarea id="batch-input" rows="5" placeholder="Kel. Bpk. H. Tampubolon&#10;Togar Napitupulu &amp; Partner&#10;Kel. Op. Doli Siregar"></textarea>
+          </div>
+          <div class="action-grid" style="grid-template-columns: 1fr 1fr;">
+            <button type="button" id="generate-batch-btn" class="btn-crimson-full">Generate Semua Link</button>
+            <button type="button" id="copy-all-batch-btn" class="btn-outline-crimson" style="justify-content: center;" disabled>Salin Semua Link</button>
+          </div>
+          <div id="batch-results" class="batch-results" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -187,15 +360,29 @@
     (function () {
       const cfg = window.WEDDING_CONFIG;
       const SESSION_KEY = "batak_owner_unlocked_v1";
+      let waLang = "id";
+      let generatedBatch = [];
 
       const pinGate = document.getElementById("pin-gate");
       const studio = document.getElementById("owner-studio");
       const pinForm = document.getElementById("pin-form");
       const pinInput = document.getElementById("owner-pin-input");
       const pinError = document.getElementById("pin-error");
+
       const guestInput = document.getElementById("guest-input");
+      const guestWaInput = document.getElementById("guest-wa-input");
       const urlOutput = document.getElementById("url-output");
+      const previewLink = document.getElementById("preview-guest-link");
       const waTextarea = document.getElementById("wa-message");
+      const sendWaDirect = document.getElementById("send-wa-direct");
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
       function showToast(msg) {
         const toast = document.getElementById("toast");
@@ -219,21 +406,63 @@
         }
       }
 
-      function updateOutputs() {
-        const guestName = guestInput.value.trim() || "Kel. Op. Doli Siregar";
-        const basePath = new URL("./", window.location.href).href;
-        const personalUrl = `${basePath}?to=${encodeURIComponent(guestName)}`;
-        urlOutput.textContent = personalUrl;
+      function getBaseInvitationUrl() {
+        return window.location.href.replace(/\/(buat-link(\.html)?|kirim|pengantin|admin)\/?(\?.*)?$/i, "/");
+      }
 
-        waTextarea.value =
+      document.getElementById("back-to-invite").href = getBaseInvitationUrl();
+
+      function buildGuestUrl(guestName) {
+        return `${getBaseInvitationUrl()}?to=${encodeURIComponent(guestName)}`;
+      }
+
+      function buildWaMessage(guestName, personalUrl, lang) {
+        if (lang === "batak") {
+          return (
+            `Horas!\n\n` +
+            `Mandapothon na pinarsangapan ${guestName},\n\n` +
+            `Dibagasan asi dohot holong na sian Tuhanta, ro do hami manggokhon huhut manjou hamu asa marneang ni langka ro mangadopi Pesta Pamasumasuon dohot Ulaon Unjuk:\n\n` +
+            `${cfg.couple.groom.fullName} & ${cfg.couple.bride.fullName}\n` +
+            `${cfg.displayDateBatak}\n` +
+            `${cfg.primaryVenue.name}\n\n` +
+            `Link undangan & paboa haroro:\n${personalUrl}\n\n` +
+            `Mauliate. Horas!`
+          );
+        }
+        return (
           `Horas!\n\n` +
           `Kepada Yth. ${guestName},\n\n` +
           `Dengan mengucap syukur kepada Tuhan Yang Maha Kasih, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri Pemberkatan & Pesta Adat (Ulaon Unjuk) pernikahan:\n\n` +
-          `${cfg.couple.bride.fullName} & ${cfg.couple.groom.fullName}\n` +
+          `${cfg.couple.groom.fullName} & ${cfg.couple.bride.fullName}\n` +
           `${cfg.displayDateID}\n` +
           `${cfg.primaryVenue.name}\n\n` +
           `Info lengkap & konfirmasi kehadiran:\n${personalUrl}\n\n` +
-          `Mauliate. Horas!`;
+          `Mauliate. Horas!`
+        );
+      }
+
+      function formatPhoneForWa(raw) {
+        let digits = raw.replace(/\D/g, "");
+        if (!digits) return "";
+        if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+        return digits;
+      }
+
+      function updateWaDirectHref() {
+        const phone = formatPhoneForWa(guestWaInput.value);
+        const encodedText = encodeURIComponent(waTextarea.value);
+        sendWaDirect.href = phone
+          ? `https://wa.me/${phone}?text=${encodedText}`
+          : `https://wa.me/?text=${encodedText}`;
+      }
+
+      function updateOutputs() {
+        const guestName = guestInput.value.trim() || "Kel. Op. Doli Siregar";
+        const personalUrl = buildGuestUrl(guestName);
+        urlOutput.textContent = personalUrl;
+        previewLink.href = personalUrl;
+        waTextarea.value = buildWaMessage(guestName, personalUrl, waLang);
+        updateWaDirectHref();
       }
 
       function unlock() {
@@ -267,12 +496,102 @@
       });
 
       document.getElementById("lock-studio-btn").addEventListener("click", lock);
+
+      // Mode tabs (Single vs Batch)
+      document.querySelectorAll(".mode-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const mode = tab.getAttribute("data-mode");
+          document.querySelectorAll(".mode-tab").forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          document.getElementById("panel-single").hidden = mode !== "single";
+          document.getElementById("panel-batch").hidden = mode !== "batch";
+        });
+      });
+
+      // WA Language switch
+      document.querySelectorAll(".wa-lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          waLang = btn.getAttribute("data-walang");
+          document.querySelectorAll(".wa-lang-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          updateOutputs();
+        });
+      });
+
       guestInput.addEventListener("input", updateOutputs);
+      guestWaInput.addEventListener("input", updateWaDirectHref);
+      waTextarea.addEventListener("input", updateWaDirectHref);
+
       document.getElementById("copy-url-btn").addEventListener("click", () => {
         copyText(urlOutput.textContent, "Link undangan disalin!");
       });
       document.getElementById("copy-wa-btn").addEventListener("click", () => {
-        copyText(waTextarea.value, "Pesan WhatsApp undangan disalin!");
+        copyText(waTextarea.value, "Pesan WhatsApp disalin!");
+      });
+
+      // Batch generator
+      const batchResults = document.getElementById("batch-results");
+      const copyAllBtn = document.getElementById("copy-all-batch-btn");
+
+      document.getElementById("generate-batch-btn").addEventListener("click", () => {
+        const lines = document.getElementById("batch-input").value
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        if (!lines.length) {
+          showToast("Masukkan minimal 1 nama tamu");
+          return;
+        }
+
+        generatedBatch = lines.map((name) => ({
+          name,
+          url: buildGuestUrl(name),
+          msg: buildWaMessage(name, buildGuestUrl(name), waLang)
+        }));
+
+        batchResults.innerHTML = generatedBatch
+          .map(
+            (item, idx) => `
+            <div class="batch-item">
+              <div class="batch-item-head">
+                <strong>${escapeHTML(item.name)}</strong>
+                <div class="batch-item-actions">
+                  <button type="button" class="btn-xs batch-copy-url" data-idx="${idx}">Salin Link</button>
+                  <button type="button" class="btn-xs btn-xs-primary batch-copy-msg" data-idx="${idx}">Salin Pesan</button>
+                  <a class="btn-xs" href="https://wa.me/?text=${encodeURIComponent(item.msg)}" target="_blank" rel="noopener noreferrer">Kirim WA</a>
+                </div>
+              </div>
+              <span class="batch-item-url">${escapeHTML(item.url)}</span>
+            </div>
+          `
+          )
+          .join("");
+
+        copyAllBtn.disabled = false;
+        showToast(`${generatedBatch.length} link tamu berhasil dibuat!`);
+      });
+
+      batchResults.addEventListener("click", (e) => {
+        const urlBtn = e.target.closest(".batch-copy-url");
+        if (urlBtn) {
+          const item = generatedBatch[Number(urlBtn.getAttribute("data-idx"))];
+          if (item) copyText(item.url, `Link untuk ${item.name} disalin!`);
+          return;
+        }
+        const msgBtn = e.target.closest(".batch-copy-msg");
+        if (msgBtn) {
+          const item = generatedBatch[Number(msgBtn.getAttribute("data-idx"))];
+          if (item) copyText(item.msg, `Pesan WA untuk ${item.name} disalin!`);
+        }
+      });
+
+      copyAllBtn.addEventListener("click", () => {
+        if (!generatedBatch.length) return;
+        const allText = generatedBatch.map((i) => `${i.name}\n${i.url}`).join("\n\n");
+        copyText(allText, `Semua ${generatedBatch.length} link tamu disalin!`);
       });
     })();
   </script>

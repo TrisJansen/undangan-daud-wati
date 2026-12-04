@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/kirim", "destination": "/buat-link.html" },
+    { "source": "/pengantin", "destination": "/buat-link.html" },
+    { "source": "/admin", "destination": "/buat-link.html" },
+    { "source": "/buat-link", "destination": "/buat-link.html" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
