@@ -341,12 +341,22 @@
 
   function startAudio() {
     const btn = document.getElementById("audio-toggle-btn");
+    if (btn && cfg.audio.trackTitle) {
+      btn.title = cfg.audio.trackTitle;
+    }
+
     if (cfg.audio.customMp3Url) {
       if (!customAudioEl) {
         customAudioEl = new Audio(cfg.audio.customMp3Url);
         customAudioEl.loop = true;
+        customAudioEl.volume = 0.85;
       }
-      customAudioEl.play().catch(() => {});
+      const playPromise = customAudioEl.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          stopAudio();
+        });
+      }
     } else {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;

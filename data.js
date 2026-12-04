@@ -138,8 +138,8 @@ window.WEDDING_CONFIG = {
   ],
 
   audio: {
-    customMp3Url: "",
-    trackTitle: "Hasapi Toba"
+    customMp3Url: "assets/lagu-pernikahan.m4a",
+    trackTitle: "Ho Na Manampuna Au"
   }
 };
 
