@@ -80,30 +80,6 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding: 4px;
-      border-radius: 8px;
-      background: #f1e7d5;
-      margin-bottom: 18px;
-    }
-    .mode-tab {
-      border: 0;
-      background: transparent;
-      padding: 9px 12px;
-      border-radius: 6px;
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      cursor: pointer;
-    }
-    .mode-tab.active {
-      background: #6e141e;
-      color: #fbf7ee;
-    }
     .msg-lang-bar {
       display: flex;
       align-items: center;
@@ -195,60 +171,6 @@
       color: var(--bg-crimson);
       text-decoration: underline;
     }
-    .batch-results {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 360px;
-      overflow-y: auto;
-    }
-    .batch-item {
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(110, 20, 30, 0.16);
-      background: #fbf7ee;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .batch-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .batch-item-head strong {
-      color: var(--bg-crimson);
-      font-size: 0.92rem;
-    }
-    .batch-item-url {
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-      word-break: break-all;
-    }
-    .batch-item-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .btn-xs {
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      border: 1px solid rgba(110, 20, 30, 0.28);
-      background: #fff;
-      color: var(--bg-crimson);
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .btn-xs-primary {
-      background: var(--bg-crimson);
-      color: #fbf7ee;
-      border-color: var(--bg-crimson);
-    }
   </style>
 </head>
 <body>
@@ -285,18 +207,12 @@
           <button type="button" id="lock-studio-btn" class="btn-lock">Kunci Sesi</button>
         </div>
 
-        <div class="owner-head" style="margin-bottom: 16px;">
+        <div class="owner-head" style="margin-bottom: 18px;">
           <p class="section-eyebrow">STUDIO PENGANTIN • DAUD &amp; WATI</p>
           <h1 class="section-title" style="color: var(--bg-crimson); font-size: 1.9rem;">Buat &amp; Kirim Link Undangan</h1>
           <p>Isi nama tamu tujuan untuk membuat link khusus serta pesan pengantar WhatsApp.</p>
         </div>
 
-        <div class="mode-tabs" role="tablist">
-          <button type="button" class="mode-tab active" data-mode="single" role="tab" aria-selected="true">Satu Tamu</button>
-          <button type="button" class="mode-tab" data-mode="batch" role="tab" aria-selected="false">Banyak Tamu Sekaligus</button>
-        </div>
-
-        <!-- MODE A: SINGLE GUEST -->
         <div id="panel-single" class="editorial-form">
           <div class="form-row">
             <div class="field">
@@ -336,19 +252,6 @@
             <a id="send-wa-direct" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-green">Kirim via WhatsApp</a>
           </div>
         </div>
-
-        <!-- MODE B: BATCH MULTIPLE GUESTS -->
-        <div id="panel-batch" class="editorial-form" hidden>
-          <div class="field">
-            <label for="batch-input">Daftar Nama Tamu (1 baris = 1 tamu/keluarga)</label>
-            <textarea id="batch-input" rows="5" placeholder="Kel. Bpk. H. Tampubolon&#10;Togar Napitupulu &amp; Partner&#10;Kel. Op. Doli Siregar"></textarea>
-          </div>
-          <div class="action-grid" style="grid-template-columns: 1fr 1fr;">
-            <button type="button" id="generate-batch-btn" class="btn-crimson-full">Generate Semua Link</button>
-            <button type="button" id="copy-all-batch-btn" class="btn-outline-crimson" style="justify-content: center;" disabled>Salin Semua Link</button>
-          </div>
-          <div id="batch-results" class="batch-results" aria-live="polite"></div>
-        </div>
       </div>
     </section>
   </main>
@@ -361,7 +264,6 @@
       const cfg = window.WEDDING_CONFIG;
       const SESSION_KEY = "batak_owner_unlocked_v1";
       let waLang = "id";
-      let generatedBatch = [];
 
       const pinGate = document.getElementById("pin-gate");
       const studio = document.getElementById("owner-studio");
@@ -375,14 +277,6 @@
       const previewLink = document.getElementById("preview-guest-link");
       const waTextarea = document.getElementById("wa-message");
       const sendWaDirect = document.getElementById("send-wa-direct");
-
-      function escapeHTML(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
 
       function showToast(msg) {
         const toast = document.getElementById("toast");
@@ -497,20 +391,6 @@
 
       document.getElementById("lock-studio-btn").addEventListener("click", lock);
 
-      // Mode tabs (Single vs Batch)
-      document.querySelectorAll(".mode-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const mode = tab.getAttribute("data-mode");
-          document.querySelectorAll(".mode-tab").forEach((t) => {
-            const active = t === tab;
-            t.classList.toggle("active", active);
-            t.setAttribute("aria-selected", String(active));
-          });
-          document.getElementById("panel-single").hidden = mode !== "single";
-          document.getElementById("panel-batch").hidden = mode !== "batch";
-        });
-      });
-
       // WA Language switch
       document.querySelectorAll(".wa-lang-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -529,69 +409,6 @@
       });
       document.getElementById("copy-wa-btn").addEventListener("click", () => {
         copyText(waTextarea.value, "Pesan WhatsApp disalin!");
-      });
-
-      // Batch generator
-      const batchResults = document.getElementById("batch-results");
-      const copyAllBtn = document.getElementById("copy-all-batch-btn");
-
-      document.getElementById("generate-batch-btn").addEventListener("click", () => {
-        const lines = document.getElementById("batch-input").value
-          .split(/\r?\n/)
-          .map((s) => s.trim())
-          .filter(Boolean);
-
-        if (!lines.length) {
-          showToast("Masukkan minimal 1 nama tamu");
-          return;
-        }
-
-        generatedBatch = lines.map((name) => ({
-          name,
-          url: buildGuestUrl(name),
-          msg: buildWaMessage(name, buildGuestUrl(name), waLang)
-        }));
-
-        batchResults.innerHTML = generatedBatch
-          .map(
-            (item, idx) => `
-            <div class="batch-item">
-              <div class="batch-item-head">
-                <strong>${escapeHTML(item.name)}</strong>
-                <div class="batch-item-actions">
-                  <button type="button" class="btn-xs batch-copy-url" data-idx="${idx}">Salin Link</button>
-                  <button type="button" class="btn-xs btn-xs-primary batch-copy-msg" data-idx="${idx}">Salin Pesan</button>
-                  <a class="btn-xs" href="https://wa.me/?text=${encodeURIComponent(item.msg)}" target="_blank" rel="noopener noreferrer">Kirim WA</a>
-                </div>
-              </div>
-              <span class="batch-item-url">${escapeHTML(item.url)}</span>
-            </div>
-          `
-          )
-          .join("");
-
-        copyAllBtn.disabled = false;
-        showToast(`${generatedBatch.length} link tamu berhasil dibuat!`);
-      });
-
-      batchResults.addEventListener("click", (e) => {
-        const urlBtn = e.target.closest(".batch-copy-url");
-        if (urlBtn) {
-          const item = generatedBatch[Number(urlBtn.getAttribute("data-idx"))];
-          if (item) copyText(item.url, `Link untuk ${item.name} disalin!`);
-          return;
-        }
-        const msgBtn = e.target.closest(".batch-copy-msg");
-        if (msgBtn) {
-          const item = generatedBatch[Number(msgBtn.getAttribute("data-idx"))];
-          if (item) copyText(item.msg, `Pesan WA untuk ${item.name} disalin!`);
-        }
-      });
-
-      copyAllBtn.addEventListener("click", () => {
-        if (!generatedBatch.length) return;
-        const allText = generatedBatch.map((i) => `${i.name}\n${i.url}`).join("\n\n");
-        copyText(allText, `Semua ${generatedBatch.length} link tamu disalin!`);
       });
     })();
   </script>
