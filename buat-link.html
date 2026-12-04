@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akses Pemilik Acara — Pembuat Link Tamu</title>
+  <link rel="icon" type="image/png" href="assets/gorga-medallion.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .owner-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      background: linear-gradient(180deg, #f1e7d5 0%, #fbf7ee 100%);
+    }
+    .owner-card {
+      width: 100%;
+      max-width: 540px;
+      background: #fffdf8;
+      border: 1.5px solid #b07c29;
+      outline: 1px solid rgba(110, 20, 30, 0.2);
+      outline-offset: -8px;
+      border-radius: 16px;
+      padding: 34px 26px;
+      box-shadow: 0 18px 44px rgba(42, 24, 20, 0.1);
+    }
+    .owner-crest {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 12px;
+    }
+    .owner-crest img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .owner-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .owner-head p {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    .pin-error {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: rgba(133, 27, 39, 0.1);
+      color: #6e141e;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .preview-box {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: #f5ede0;
+      border: 1px dashed rgba(110, 20, 30, 0.3);
+      font-size: 0.82rem;
+      color: #6e141e;
+      word-break: break-all;
+    }
+    .wa-preview {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(110, 20, 30, 0.22);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (min-width: 480px) {
+      .action-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .owner-top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+    }
+    .link-back {
+      color: var(--bg-crimson);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .link-back:hover {
+      text-decoration: underline;
+    }
+    .btn-lock {
+      background: transparent;
+      border: 1px solid rgba(110, 20, 30, 0.3);
+      color: var(--bg-crimson);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="owner-shell">
+    <section class="owner-card">
+      <div class="owner-crest">
+        <img src="assets/gorga-medallion.png" alt="Ornamen Gorga Batak" />
+      </div>
+
+      <!-- 1. PIN GATE -->
+      <div id="pin-gate">
+        <div class="owner-head">
+          <p class="section-eyebrow">AKSES KHUSUS PEMILIK ACARA</p>
+          <h1 class="section-title" style="color: var(--bg-crimson); font-size: 2rem;">Pembuat Link Tamu</h1>
+          <p>Masukkan PIN pemilik acara untuk membuat tautan undangan personal dan pesan WhatsApp.</p>
+        </div>
+
+        <form id="pin-form" class="editorial-form">
+          <div class="field">
+            <label for="owner-pin-input">PIN Pemilik Acara</label>
+            <input id="owner-pin-input" type="password" inputmode="numeric" required autocomplete="off" placeholder="Masukkan PIN..." />
+          </div>
+          <button type="submit" class="btn-crimson-full">Buka Akses Pemilik</button>
+          <div id="pin-error" class="pin-error" hidden>PIN tidak sesuai. Silakan periksa kembali PIN di data.js.</div>
+        </form>
+      </div>
+
+      <!-- 2. OWNER LINK GENERATOR (UNLOCKED AFTER PIN) -->
+      <div id="owner-studio" hidden>
+        <div class="owner-top-actions">
+          <a href="./" class="link-back">&larr; Lihat Halaman Undangan</a>
+          <button type="button" id="lock-studio-btn" class="btn-lock">Kunci Sesi</button>
+        </div>
+
+        <div class="owner-head" style="margin-bottom: 18px;">
+          <p class="section-eyebrow">STUDIO PEMILIK ACARA</p>
+          <h1 class="section-title" style="color: var(--bg-crimson); font-size: 1.9rem;">Buat Tautan Undangan Tamu</h1>
+          <p>Ketik nama tamu atau keluarga untuk menghasilkan tautan personal dan pengantar WhatsApp.</p>
+        </div>
+
+        <div class="editorial-form">
+          <div class="field">
+            <label for="guest-input">Nama Tamu / Keluarga</label>
+            <input id="guest-input" type="text" placeholder="Contoh: Kel. Op. Doli Siregar" />
+          </div>
+
+          <div>
+            <strong style="font-size: 0.8rem; color: var(--ink);">Tautan Undangan Personal:</strong>
+            <div class="preview-box">
+              <code id="url-output"></code>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="wa-message">Pratinjau Pesan WhatsApp</label>
+            <textarea id="wa-message" class="wa-preview" rows="8"></textarea>
+          </div>
+
+          <div class="action-grid">
+            <button type="button" id="copy-url-btn" class="btn-outline-crimson" style="justify-content: center;">Salin Link Saja</button>
+            <button type="button" id="copy-wa-btn" class="btn-crimson-full">Salin Pesan WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const cfg = window.WEDDING_CONFIG;
+      const SESSION_KEY = "batak_owner_unlocked_v1";
+
+      const pinGate = document.getElementById("pin-gate");
+      const studio = document.getElementById("owner-studio");
+      const pinForm = document.getElementById("pin-form");
+      const pinInput = document.getElementById("owner-pin-input");
+      const pinError = document.getElementById("pin-error");
+      const guestInput = document.getElementById("guest-input");
+      const urlOutput = document.getElementById("url-output");
+      const waTextarea = document.getElementById("wa-message");
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toast.classList.remove("show"), 2500);
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(okMsg));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(okMsg);
+        }
+      }
+
+      function updateOutputs() {
+        const guestName = guestInput.value.trim() || "Kel. Op. Doli Siregar";
+        const basePath = new URL("./", window.location.href).href;
+        const personalUrl = `${basePath}?to=${encodeURIComponent(guestName)}`;
+        urlOutput.textContent = personalUrl;
+
+        waTextarea.value =
+          `Horas!\n\n` +
+          `Kepada Yth. ${guestName},\n\n` +
+          `Dengan mengucap syukur kepada Tuhan Yang Maha Kasih, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri Pemberkatan & Pesta Adat (Ulaon Unjuk) pernikahan:\n\n` +
+          `${cfg.couple.bride.fullName} & ${cfg.couple.groom.fullName}\n` +
+          `${cfg.displayDateID}\n` +
+          `${cfg.primaryVenue.name}\n\n` +
+          `Info lengkap & konfirmasi kehadiran:\n${personalUrl}\n\n` +
+          `Mauliate. Horas!`;
+      }
+
+      function unlock() {
+        pinGate.hidden = true;
+        studio.hidden = false;
+        sessionStorage.setItem(SESSION_KEY, "1");
+        updateOutputs();
+      }
+
+      function lock() {
+        sessionStorage.removeItem(SESSION_KEY);
+        studio.hidden = true;
+        pinGate.hidden = false;
+        pinInput.value = "";
+        pinError.hidden = true;
+      }
+
+      if (sessionStorage.getItem(SESSION_KEY) === "1") {
+        unlock();
+      }
+
+      pinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (pinInput.value.trim() === cfg.ownerPin) {
+          pinError.hidden = true;
+          unlock();
+        } else {
+          pinError.hidden = false;
+          pinInput.focus();
+        }
+      });
+
+      document.getElementById("lock-studio-btn").addEventListener("click", lock);
+      guestInput.addEventListener("input", updateOutputs);
+      document.getElementById("copy-url-btn").addEventListener("click", () => {
+        copyText(urlOutput.textContent, "Link undangan disalin!");
+      });
+      document.getElementById("copy-wa-btn").addEventListener("click", () => {
+        copyText(waTextarea.value, "Pesan WhatsApp undangan disalin!");
+      });
+    })();
+  </script>
+</body>
+</html>
