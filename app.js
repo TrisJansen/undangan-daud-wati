@@ -407,11 +407,7 @@
       const raw = localStorage.getItem(STORAGE_KEYS.rsvp);
       if (raw) return JSON.parse(raw);
     } catch (_) {}
-    return [
-      { name: "Op. Mangara Simanjuntak", relation: "Hula-hula", count: 4, attendance: "hadir" },
-      { name: "Togar Napitupulu", relation: "Ale-ale / Sahabat", count: 2, attendance: "hadir" },
-      { name: "Marlina br. Silalahi", relation: "Boru / Bere", count: 1, attendance: "virtual" }
-    ];
+    return [];
   }
 
   function renderRSVPStats() {

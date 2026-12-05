@@ -530,7 +530,7 @@
       }
 
       function getBaseInvitationUrl() {
-        return window.location.href.replace(/\/(buat-link(\.html)?|kirim|pengantin|admin)\/?(\?.*)?$/i, "/");
+        return window.location.href.replace(/\/(buat-link(\.html)?|kirim|pengantin|admin|rekap)\/?(\?.*)?$/i, "/");
       }
 
       document.getElementById("back-to-invite").href = getBaseInvitationUrl();
@@ -588,12 +588,27 @@
         updateWaDirectHref();
       }
 
+      function setAdminTab(target) {
+        const mode = target === "rsvp" ? "rsvp" : "link";
+        document.querySelectorAll(".admin-tab-btn").forEach((t) => {
+          const isActive = t.getAttribute("data-admintab") === mode;
+          t.classList.toggle("active", isActive);
+          t.setAttribute("aria-selected", String(isActive));
+        });
+        document.getElementById("panel-single").hidden = mode !== "link";
+        document.getElementById("panel-rsvp").hidden = mode !== "rsvp";
+        if (mode === "rsvp") {
+          renderAdminRsvps();
+        }
+      }
+
       function unlock() {
         pinGate.hidden = true;
         studio.hidden = false;
         sessionStorage.setItem(SESSION_KEY, "1");
         updateOutputs();
-        renderAdminRsvps();
+        const initialTab = new URLSearchParams(window.location.search).get("tab");
+        setAdminTab(initialTab === "rsvp" ? "rsvp" : "link");
       }
 
       function loadRsvps() {
@@ -601,11 +616,7 @@
           const raw = localStorage.getItem(RSVP_STORAGE_KEY);
           if (raw) return JSON.parse(raw);
         } catch (_) {}
-        return [
-          { name: "Op. Mangara Simanjuntak", phone: "", relation: "Hula-hula", count: 4, attendance: "hadir" },
-          { name: "Togar Napitupulu", phone: "", relation: "Ale-ale / Sahabat", count: 2, attendance: "hadir" },
-          { name: "Marlina br. Silalahi", phone: "", relation: "Boru / Bere", count: 1, attendance: "virtual" }
-        ];
+        return [];
       }
 
       function saveRsvps(list) {
@@ -638,7 +649,10 @@
 
         const listEl = document.getElementById("rsvp-admin-list");
         if (!filtered.length) {
-          listEl.innerHTML = `<div class="rsvp-empty">Belum ada data RSVP untuk filter ini.</div>`;
+          const emptyMsg = list.length === 0
+            ? "Belum ada tamu yang melakukan submit RSVP."
+            : "Belum ada data RSVP untuk filter ini.";
+          listEl.innerHTML = `<div class="rsvp-empty">${emptyMsg}</div>`;
           return;
         }
 
@@ -699,18 +713,14 @@
       // Admin top-level tabs (Buat Link Undangan vs Rekap Konfirmasi Tamu)
       document.querySelectorAll(".admin-tab-btn").forEach((tab) => {
         tab.addEventListener("click", () => {
-          const target = tab.getAttribute("data-admintab");
-          document.querySelectorAll(".admin-tab-btn").forEach((t) => {
-            const isActive = t === tab;
-            t.classList.toggle("active", isActive);
-            t.setAttribute("aria-selected", String(isActive));
-          });
-          document.getElementById("panel-single").hidden = target !== "link";
-          document.getElementById("panel-rsvp").hidden = target !== "rsvp";
-          if (target === "rsvp") {
-            renderAdminRsvps();
-          }
+          setAdminTab(tab.getAttribute("data-admintab"));
         });
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === RSVP_STORAGE_KEY) {
+          renderAdminRsvps();
+        }
       });
 
       // WA Language switch

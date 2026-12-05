@@ -6,6 +6,7 @@
     { "source": "/kirim", "destination": "/buat-link.html" },
     { "source": "/pengantin", "destination": "/buat-link.html" },
     { "source": "/admin", "destination": "/buat-link.html" },
+    { "source": "/rekap", "destination": "/buat-link.html?tab=rsvp" },
     { "source": "/buat-link", "destination": "/buat-link.html" }
   ],
   "headers": [
