@@ -410,17 +410,6 @@
     return [];
   }
 
-  function renderRSVPStats() {
-    const list = loadRSVPs();
-    const attending = list.filter((x) => x.attendance === "hadir");
-    const virtual = list.filter((x) => x.attendance === "virtual");
-    const totalGuests = attending.reduce((sum, x) => sum + Number(x.count || 1), 0);
-
-    document.getElementById("stat-attending").textContent = attending.length;
-    document.getElementById("stat-virtual").textContent = virtual.length;
-    document.getElementById("stat-guests").textContent = totalGuests;
-  }
-
   function loadWishes() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.wishes);
@@ -509,7 +498,6 @@
         localStorage.setItem(STORAGE_KEYS.rsvp, JSON.stringify(list));
       } catch (_) {}
 
-      renderRSVPStats();
       const fb = document.getElementById("rsvp-feedback");
       if (fb) {
         fb.hidden = false;
@@ -581,7 +569,6 @@
     mountAssetsAndOrnaments();
     hydrateCoupleAndGuest();
     renderDynamicSections();
-    renderRSVPStats();
     renderWishes();
     startCountdown();
     bindEvents();
