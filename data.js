@@ -59,9 +59,9 @@ window.WEDDING_CONFIG = {
       dateID: "Senin, 14 Desember 2026",
       dateBatak: "Ari Senin, 14 Desember 2026",
       time: "08.30 – 10.30 WIB",
-      venue: "Gereja HKBP Menteng",
-      address: "Jl. Taman Cut Mutia No. 12, Menteng, Jakarta Pusat",
-      mapUrl: "https://maps.google.com/?q=Menteng+Jakarta+Pusat",
+      venue: "GMI Pos-Pi Sei Deras",
+      address: "Desa Bilah, Kec. Bilah Hilir, Kab. Labuhan Batu, Prov. Sumatera Utara",
+      mapUrl: "https://maps.google.com/?q=GMI+Pos-Pi+Sei+Deras+Desa+Bilah+Bilah+Hilir+Labuhanbatu",
       dresscodeID: "Busana gereja rapi / Kebaya formal",
       dresscodeBatak: "Pakean huria / Kebaya & Ulos"
     },
@@ -74,19 +74,19 @@ window.WEDDING_CONFIG = {
       dateID: "Senin, 14 Desember 2026",
       dateBatak: "Ari Senin, 14 Desember 2026",
       time: "11.30 WIB – Selesai",
-      venue: "Sopo Godang Mulia Raja",
-      address: "Jl. Letjen MT Haryono Kav. 28, Cawang, Jakarta Selatan",
-      mapUrl: "https://maps.google.com/?q=Cawang+Jakarta+Selatan",
+      venue: "Perumahan PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras",
+      address: "Desa Sei Tampang, Kecamatan Bilah Hilir, Kabupaten Labuhanbatu, Provinsi Sumatera Utara",
+      mapUrl: "https://maps.app.goo.gl/4TtQy79PwCuP72887",
       dresscodeID: "Batik / Kebaya dengan sentuhan Ulos",
       dresscodeBatak: "Pakean adat / Kebaya & Ulos Sadum"
     }
   ],
 
   primaryVenue: {
-    name: "Sopo Godang Mulia Raja",
-    address: "Jl. Letjen MT Haryono Kav. 28, Cawang, Jakarta Selatan",
-    mapEmbedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=106.854%2C-6.249%2C106.876%2C-6.235&layer=mapnik&marker=-6.242%2C106.865",
-    mapDirectUrl: "https://maps.google.com/?q=Cawang+Jakarta+Selatan",
+    name: "Perumahan PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras",
+    address: "Desa Sei Tampang, Kecamatan Bilah Hilir, Kabupaten Labuhanbatu, Provinsi Sumatera Utara",
+    mapEmbedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=100.104%2C2.346%2C100.124%2C2.362&layer=mapnik&marker=2.3541169%2C100.1143176",
+    mapDirectUrl: "https://maps.app.goo.gl/4TtQy79PwCuP72887",
     liveStreamUrl: "https://youtube.com",
     liveStreamLabelID: "Live Streaming Pemberkatan",
     liveStreamLabelBatak: "Siaran Langsung Pamasumasuon"
@@ -101,21 +101,21 @@ window.WEDDING_CONFIG = {
     accounts: [
       {
         bank: "BCA",
-        accountNumber: "xxxx xxxx xxxx",
-        accountHolder: "Daud Hamonangan Simatupang",
-        note: "Tumpak / Kado Pernikahan"
+        accountNumber: "7402308241",
+        accountHolder: "Wati Benria Simamora",
+        note: "Tanda Kasih Mempelai"
       },
       {
-        bank: "Bank Mandiri",
-        accountNumber: "xxxx xxxx xxxx x",
-        accountHolder: "Wati Benria Sinamora",
-        note: "Tanda Kasih Mempelai"
+        bank: "BNI",
+        accountNumber: "2095651899",
+        accountHolder: "Daud Hamonangan Simatupang",
+        note: "Tumpak / Kado Pernikahan"
       }
     ],
     shippingAddress: {
-      recipient: "Daud Hamonangan Simatupang & Wati Benria Sinamora",
-      phone: "+62 xxx-xxxx-xxxx",
-      address: "Jl. Cempaka Putih Tengah XVII No. 18, Jakarta Pusat 10510"
+      recipient: "Daud Hamonangan Simatupang & Wati Benria Simamora",
+      phone: "",
+      address: "Perumahan PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras, Desa Sei Tampang, Kecamatan Bilah Hilir, Kabupaten Labuhanbatu, Provinsi Sumatera Utara"
     }
   },
 
@@ -174,7 +174,7 @@ window.I18N_COPY = {
     rsvpPhone: "Nomor WhatsApp",
     rsvpRelation: "Partuturon / Kekerabatan",
     rsvpGuests: "Jumlah Hadir",
-    rsvpStatusYes: "Hadir langsung di Sopo Godang",
+    rsvpStatusYes: "Hadir langsung di lokasi acara",
     rsvpStatusVirtual: "Mengikuti secara daring (Live Streaming)",
     rsvpStatusNo: "Berhalangan hadir — mengirim doa restu",
     rsvpStatAttending: "Hadir",
@@ -229,7 +229,7 @@ window.I18N_COPY = {
     rsvpPhone: "Nomor WhatsApp",
     rsvpRelation: "Partuturon (Dalihan Na Tolu)",
     rsvpGuests: "Bilangan ni na Ro",
-    rsvpStatusYes: "Ro do Hami tu Sopo Godang",
+    rsvpStatusYes: "Ro do Hami tu inganan ulaon",
     rsvpStatusVirtual: "Mandohoti sian Daring (Streaming)",
     rsvpStatusNo: "Ndang Tarbahen Ro — Pasahathon Tangiang",
     rsvpStatAttending: "Ro",

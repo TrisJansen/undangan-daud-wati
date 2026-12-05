@@ -267,9 +267,10 @@
     const addrBox = document.getElementById("gift-address-box");
     if (addrBox) {
       const addr = cfg.gifts.shippingAddress;
+      const phonePart = addr.phone && addr.phone.trim() ? ` &bull; ${escapeHTML(addr.phone)}` : "";
       addrBox.innerHTML = `
         <strong>${isBatak ? "Alamat Kirim Kado:" : "Alamat Pengiriman Kado:"}</strong>
-        ${escapeHTML(addr.recipient)} &bull; ${escapeHTML(addr.phone)}<br/>
+        ${escapeHTML(addr.recipient)}${phonePart}<br/>
         ${escapeHTML(addr.address)}
       `;
     }
