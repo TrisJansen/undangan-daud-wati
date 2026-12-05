@@ -10,7 +10,7 @@ window.WEDDING_CONFIG = {
   couple: {
     bride: {
       shortName: "Wati",
-      fullName: "Wati Benria Sinamora, SE",
+      fullName: "Wati Benria Simamora, SE",
       monogram: "W",
       marga: "br. Simamora",
       childOrder: "Putri dari",
