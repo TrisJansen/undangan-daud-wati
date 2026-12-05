@@ -61,9 +61,7 @@ window.WEDDING_CONFIG = {
       time: "08.30 – 10.30 WIB",
       venue: "GMI Pos-Pi Sei Deras",
       address: "Desa Bilah, Kec. Bilah Hilir, Kab. Labuhan Batu, Prov. Sumatera Utara",
-      mapUrl: "https://maps.google.com/?q=GMI+Pos-Pi+Sei+Deras+Desa+Bilah+Bilah+Hilir+Labuhanbatu",
-      dresscodeID: "Busana gereja rapi / Kebaya formal",
-      dresscodeBatak: "Pakean huria / Kebaya & Ulos"
+      mapUrl: "https://maps.app.goo.gl/4TtQy79PwCuP72887"
     },
     {
       key: "unjuk",
@@ -74,16 +72,14 @@ window.WEDDING_CONFIG = {
       dateID: "Senin, 14 Desember 2026",
       dateBatak: "Ari Senin, 14 Desember 2026",
       time: "11.30 WIB – Selesai",
-      venue: "Perumahan PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras",
+      venue: "Perum PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras",
       address: "Desa Sei Tampang, Kecamatan Bilah Hilir, Kabupaten Labuhanbatu, Provinsi Sumatera Utara",
-      mapUrl: "https://maps.app.goo.gl/4TtQy79PwCuP72887",
-      dresscodeID: "Batik / Kebaya dengan sentuhan Ulos",
-      dresscodeBatak: "Pakean adat / Kebaya & Ulos Sadum"
+      mapUrl: "https://maps.app.goo.gl/4TtQy79PwCuP72887"
     }
   ],
 
   primaryVenue: {
-    name: "Perumahan PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras",
+    name: "Perum PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras",
     address: "Desa Sei Tampang, Kecamatan Bilah Hilir, Kabupaten Labuhanbatu, Provinsi Sumatera Utara",
     mapEmbedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=100.104%2C2.346%2C100.124%2C2.362&layer=mapnik&marker=2.3541169%2C100.1143176",
     mapDirectUrl: "https://maps.app.goo.gl/4TtQy79PwCuP72887",
@@ -115,7 +111,7 @@ window.WEDDING_CONFIG = {
     shippingAddress: {
       recipient: "Daud Hamonangan Simatupang & Wati Benria Simamora",
       phone: "",
-      address: "Perumahan PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras, Desa Sei Tampang, Kecamatan Bilah Hilir, Kabupaten Labuhanbatu, Provinsi Sumatera Utara"
+      address: "Perum PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras, Desa Sei Tampang, Kecamatan Bilah Hilir, Kabupaten Labuhanbatu, Provinsi Sumatera Utara"
     }
   },
 
@@ -166,7 +162,6 @@ window.I18N_COPY = {
     eventsHeading: "Jadwal Pemberkatan & Pesta Adat",
     eventsSub: "Kehadiran serta doa restu Bapak/Ibu/Saudara/i merupakan kehormatan dan sukacita terbesar bagi kami",
     seeLocation: "Buka Peta",
-    dresscodeLabel: "Busana:",
     venueHeading: "Lokasi Pesta Adat",
     rsvpHeading: "Konfirmasi Kehadiran (RSVP)",
     rsvpSub: "Mohon kesediaan Bapak/Ibu/Saudara/i mengisi konfirmasi kehadiran untuk kelancaran penyambutan dan acara adat.",
@@ -221,7 +216,6 @@ window.I18N_COPY = {
     eventsHeading: "Ruhut ni Ulaon Huria & Adat",
     eventsSub: "Haroro dohot tangiang pasupasu muna do hasangapon na umbalga di hami",
     seeLocation: "Ida Peta",
-    dresscodeLabel: "Pakean:",
     venueHeading: "Inganan ni Ulaon Unjuk",
     rsvpHeading: "Paboa Haroro (RSVP)",
     rsvpSub: "Dipangido roha nami asa dipaboa hamu haroro muna laho paradehon inganan dohot sipanganon.",

@@ -923,8 +923,12 @@ body.cover-locked {
 /* ==========================================================================
    7. STORY TIMELINE (ON WARM CRIMSON BAND WITH LIGHT CARDS)
    ========================================================================== */
+#story .section-title {
+  font-size: clamp(1.55rem, 3.4vw, 2.05rem);
+}
+
 .story-quote-card {
-  max-width: 660px;
+  max-width: 620px;
   margin: 0 auto;
   background-color: var(--bg-card);
   color: var(--ink);
@@ -932,7 +936,7 @@ body.cover-locked {
   outline: 1px solid rgba(110, 20, 30, 0.18);
   outline-offset: -8px;
   border-radius: var(--radius-md);
-  padding: 36px 26px;
+  padding: 28px 24px;
   text-align: center;
   box-shadow: 0 16px 36px rgba(32, 6, 10, 0.2);
 }
@@ -940,7 +944,7 @@ body.cover-locked {
 .story-quote-card p {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 3.3vw, 1.7rem);
+  font-size: clamp(1.05rem, 2.2vw, 1.24rem);
   font-weight: 500;
   line-height: 1.65;
   color: var(--ink);

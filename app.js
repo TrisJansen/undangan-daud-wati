@@ -228,10 +228,6 @@
                 ${escapeHTML(ev.address)}
               </div>
             </div>
-            <p class="event-dresscode">
-              <strong>${escapeHTML(copy.dresscodeLabel)}</strong>
-              ${escapeHTML(isBatak ? ev.dresscodeBatak : ev.dresscodeID)}
-            </p>
             <div class="event-actions">
               <a href="${escapeHTML(ev.mapUrl)}" target="_blank" rel="noopener noreferrer" class="btn-crimson-sm">
                 ${art.icons.mapPin}
