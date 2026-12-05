@@ -171,6 +171,165 @@
       color: var(--bg-crimson);
       text-decoration: underline;
     }
+    .admin-divider {
+      margin: 28px 0 24px;
+      border: 0;
+      border-top: 1.5px solid rgba(176, 124, 41, 0.45);
+    }
+    .rsvp-admin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .rsvp-admin-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--bg-crimson);
+    }
+    .rsvp-admin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-xs {
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid rgba(110, 20, 30, 0.28);
+      background: #fff;
+      color: var(--bg-crimson);
+      cursor: pointer;
+    }
+    .btn-xs:hover {
+      background: rgba(110, 20, 30, 0.06);
+    }
+    .rsvp-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 520px) {
+      .rsvp-summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .rsvp-stat-box {
+      background: #f5ede0;
+      border: 1px solid rgba(110, 20, 30, 0.16);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .rsvp-stat-box strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--bg-crimson);
+      line-height: 1.1;
+    }
+    .rsvp-stat-box span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .rsvp-filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .rsvp-filter-btn {
+      border: 1px solid rgba(110, 20, 30, 0.24);
+      background: #fff;
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rsvp-filter-btn.active {
+      background: var(--bg-crimson);
+      color: #fbf7ee;
+      border-color: var(--bg-crimson);
+    }
+    .rsvp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .rsvp-row-card {
+      background: #fbf7ee;
+      border: 1px solid rgba(110, 20, 30, 0.16);
+      border-left: 3px solid var(--bg-crimson);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rsvp-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rsvp-row-top strong {
+      color: var(--ink);
+      font-size: 0.94rem;
+    }
+    .status-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-hadir { background: rgba(26, 110, 61, 0.14); color: #145830; }
+    .status-virtual { background: rgba(176, 124, 41, 0.18); color: #7a5214; }
+    .status-berhalangan { background: rgba(110, 20, 30, 0.12); color: #6e141e; }
+    .rsvp-row-meta {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .rsvp-row-meta a {
+      color: var(--bg-crimson);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .rsvp-row-meta a:hover {
+      text-decoration: underline;
+    }
+    .rsvp-empty {
+      text-align: center;
+      padding: 20px 14px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      background: #fbf7ee;
+      border-radius: 8px;
+    }
+    .rsvp-storage-note {
+      margin: 12px 0 0;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -252,6 +411,42 @@
             <a id="send-wa-direct" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-green">Kirim via WhatsApp</a>
           </div>
         </div>
+
+        <hr class="admin-divider" />
+
+        <!-- DAFTAR RSVP YANG SUDAH SUBMIT -->
+        <section aria-labelledby="rsvp-admin-title">
+          <div class="rsvp-admin-head">
+            <div>
+              <p class="section-eyebrow" style="margin-bottom: 2px;">REKAP KONFIRMASI TAMU</p>
+              <h2 id="rsvp-admin-title">Daftar RSVP Masuk</h2>
+            </div>
+            <div class="rsvp-admin-actions">
+              <button type="button" id="refresh-rsvp-btn" class="btn-xs">Muat Ulang</button>
+              <button type="button" id="export-rsvp-btn" class="btn-xs">Unduh CSV</button>
+            </div>
+          </div>
+
+          <div class="rsvp-summary-grid">
+            <div class="rsvp-stat-box"><strong id="adm-hadir">0</strong><span>Hadir</span></div>
+            <div class="rsvp-stat-box"><strong id="adm-virtual">0</strong><span>Daring</span></div>
+            <div class="rsvp-stat-box"><strong id="adm-tidak">0</strong><span>Berhalangan</span></div>
+            <div class="rsvp-stat-box"><strong id="adm-total-orang">0</strong><span>Total Orang</span></div>
+          </div>
+
+          <div class="rsvp-filter-row" role="group" aria-label="Filter Status RSVP">
+            <button type="button" class="rsvp-filter-btn active" data-filter="all">Semua</button>
+            <button type="button" class="rsvp-filter-btn" data-filter="hadir">Hadir</button>
+            <button type="button" class="rsvp-filter-btn" data-filter="virtual">Daring</button>
+            <button type="button" class="rsvp-filter-btn" data-filter="berhalangan">Berhalangan</button>
+          </div>
+
+          <div id="rsvp-admin-list" class="rsvp-list" aria-live="polite"></div>
+
+          <p class="rsvp-storage-note">
+            Catatan: Daftar ini menampilkan RSVP yang tersimpan di penyimpanan browser (<code>localStorage</code>) pada domain ini.
+          </p>
+        </section>
       </div>
     </section>
   </main>
@@ -263,7 +458,9 @@
     (function () {
       const cfg = window.WEDDING_CONFIG;
       const SESSION_KEY = "batak_owner_unlocked_v1";
+      const RSVP_STORAGE_KEY = "batak_wedding_rsvp_v3";
       let waLang = "id";
+      let rsvpFilter = "all";
 
       const pinGate = document.getElementById("pin-gate");
       const studio = document.getElementById("owner-studio");
@@ -277,6 +474,15 @@
       const previewLink = document.getElementById("preview-guest-link");
       const waTextarea = document.getElementById("wa-message");
       const sendWaDirect = document.getElementById("send-wa-direct");
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
 
       function showToast(msg) {
         const toast = document.getElementById("toast");
@@ -364,6 +570,82 @@
         studio.hidden = false;
         sessionStorage.setItem(SESSION_KEY, "1");
         updateOutputs();
+        renderAdminRsvps();
+      }
+
+      function loadRsvps() {
+        try {
+          const raw = localStorage.getItem(RSVP_STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return [
+          { name: "Op. Mangara Simanjuntak", phone: "", relation: "Hula-hula", count: 4, attendance: "hadir" },
+          { name: "Togar Napitupulu", phone: "", relation: "Ale-ale / Sahabat", count: 2, attendance: "hadir" },
+          { name: "Marlina br. Silalahi", phone: "", relation: "Boru / Bere", count: 1, attendance: "virtual" }
+        ];
+      }
+
+      function saveRsvps(list) {
+        try {
+          localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(list));
+        } catch (_) {}
+      }
+
+      function formatStatusLabel(status) {
+        if (status === "hadir") return "Hadir";
+        if (status === "virtual") return "Daring";
+        return "Berhalangan";
+      }
+
+      function renderAdminRsvps() {
+        const list = loadRsvps();
+        const hadirList = list.filter((x) => x.attendance === "hadir");
+        const virtualList = list.filter((x) => x.attendance === "virtual");
+        const tidakList = list.filter((x) => x.attendance === "berhalangan");
+        const totalOrang = hadirList.reduce((sum, x) => sum + Number(x.count || 1), 0);
+
+        document.getElementById("adm-hadir").textContent = hadirList.length;
+        document.getElementById("adm-virtual").textContent = virtualList.length;
+        document.getElementById("adm-tidak").textContent = tidakList.length;
+        document.getElementById("adm-total-orang").textContent = totalOrang;
+
+        const filtered = rsvpFilter === "all"
+          ? list.map((item, idx) => ({ item, idx }))
+          : list.map((item, idx) => ({ item, idx })).filter((x) => x.item.attendance === rsvpFilter);
+
+        const listEl = document.getElementById("rsvp-admin-list");
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="rsvp-empty">Belum ada data RSVP untuk filter ini.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(({ item, idx }) => {
+          const status = item.attendance || "hadir";
+          const waDigits = item.phone ? formatPhoneForWa(item.phone) : "";
+          const timeText = item.ts ? new Date(item.ts).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }) : "Data awal";
+          const phoneHtml = waDigits
+            ? `<a href="https://wa.me/${escapeHTML(waDigits)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.phone)}</a>`
+            : `<span>-</span>`;
+
+          return `
+            <article class="rsvp-row-card">
+              <div class="rsvp-row-top">
+                <strong>${escapeHTML(item.name)}</strong>
+                <span class="status-badge status-${escapeHTML(status)}">${formatStatusLabel(status)}</span>
+              </div>
+              <div class="rsvp-row-meta">
+                <span>${escapeHTML(item.relation || "Tamu")}</span>
+                <span>&bull;</span>
+                <span>${Number(item.count || 1)} Orang</span>
+                <span>&bull;</span>
+                <span>WA: ${phoneHtml}</span>
+                <span>&bull;</span>
+                <span>${escapeHTML(timeText)}</span>
+                <button type="button" class="btn-xs rsvp-del-btn" data-idx="${idx}" style="margin-left:auto;">Hapus</button>
+              </div>
+            </article>
+          `;
+        }).join("");
       }
 
       function lock() {
@@ -409,6 +691,59 @@
       });
       document.getElementById("copy-wa-btn").addEventListener("click", () => {
         copyText(waTextarea.value, "Pesan WhatsApp disalin!");
+      });
+
+      // RSVP Admin Controls
+      document.querySelectorAll(".rsvp-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          rsvpFilter = btn.getAttribute("data-filter") || "all";
+          document.querySelectorAll(".rsvp-filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderAdminRsvps();
+        });
+      });
+
+      document.getElementById("refresh-rsvp-btn").addEventListener("click", () => {
+        renderAdminRsvps();
+        showToast("Daftar RSVP diperbarui");
+      });
+
+      document.getElementById("rsvp-admin-list").addEventListener("click", (e) => {
+        const delBtn = e.target.closest(".rsvp-del-btn");
+        if (!delBtn) return;
+        const idx = Number(delBtn.getAttribute("data-idx"));
+        const list = loadRsvps();
+        if (idx >= 0 && idx < list.length) {
+          const removed = list.splice(idx, 1);
+          saveRsvps(list);
+          renderAdminRsvps();
+          showToast(`Data ${removed[0].name} dihapus`);
+        }
+      });
+
+      document.getElementById("export-rsvp-btn").addEventListener("click", () => {
+        const list = loadRsvps();
+        const header = ["Nama", "Status", "Jumlah Orang", "Kekerabatan", "No WhatsApp"];
+        const rows = list.map((r) => [
+          r.name || "",
+          formatStatusLabel(r.attendance),
+          String(r.count || 1),
+          r.relation || "",
+          r.phone || ""
+        ]);
+        const csv = [header, ...rows]
+          .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+          .join("\r\n");
+
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "daftar-rsvp-daud-wati.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("File CSV RSVP diunduh");
       });
     })();
   </script>

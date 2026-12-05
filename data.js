@@ -61,7 +61,7 @@ window.WEDDING_CONFIG = {
       time: "08.30 – 10.30 WIB",
       venue: "GMI Pos-Pi Sei Deras",
       address: "Desa Bilah, Kec. Bilah Hilir, Kab. Labuhan Batu, Prov. Sumatera Utara",
-      mapUrl: "https://maps.app.goo.gl/4TtQy79PwCuP72887"
+      mapUrl: "https://maps.google.com/?q=2.186182,100.122162"
     },
     {
       key: "unjuk",

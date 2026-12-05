@@ -896,13 +896,24 @@ body.cover-locked {
 }
 
 .profile-social {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.78rem;
-  color: var(--ink-muted);
-  padding: 4px 12px;
+  font-weight: 600;
+  color: var(--bg-crimson);
+  padding: 5px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(110, 20, 30, 0.2);
+  border: 1px solid rgba(110, 20, 30, 0.25);
   background: rgba(110, 20, 30, 0.04);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.profile-social:hover {
+  background: var(--bg-crimson);
+  color: var(--ivory);
+  border-color: var(--bg-crimson);
 }
 
 .couple-union-emblem {

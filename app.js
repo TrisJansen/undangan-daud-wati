@@ -105,12 +105,26 @@
     document.getElementById("bride-fullname").textContent = bride.fullName;
     document.getElementById("bride-parents").textContent = `${bride.father} & ${bride.mother}`;
     document.getElementById("bride-origin").textContent = bride.origin;
-    document.getElementById("bride-ig").textContent = bride.instagram;
+    const brideIgEl = document.getElementById("bride-ig");
+    if (brideIgEl) {
+      const brideHandle = bride.instagram.replace(/^@/, "");
+      const brideSpan = brideIgEl.querySelector("span");
+      if (brideSpan) brideSpan.textContent = bride.instagram;
+      else brideIgEl.textContent = bride.instagram;
+      brideIgEl.href = `https://www.instagram.com/${encodeURIComponent(brideHandle)}/`;
+    }
 
     document.getElementById("groom-fullname").textContent = groom.fullName;
     document.getElementById("groom-parents").textContent = `${groom.father} & ${groom.mother}`;
     document.getElementById("groom-origin").textContent = groom.origin;
-    document.getElementById("groom-ig").textContent = groom.instagram;
+    const groomIgEl = document.getElementById("groom-ig");
+    if (groomIgEl) {
+      const groomHandle = groom.instagram.replace(/^@/, "");
+      const groomSpan = groomIgEl.querySelector("span");
+      if (groomSpan) groomSpan.textContent = groom.instagram;
+      else groomIgEl.textContent = groom.instagram;
+      groomIgEl.href = `https://www.instagram.com/${encodeURIComponent(groomHandle)}/`;
+    }
 
     document.getElementById("primary-venue-name").textContent = cfg.primaryVenue.name;
     document.getElementById("primary-venue-address").textContent = cfg.primaryVenue.address;
@@ -129,30 +143,25 @@
       if (wishNameInput) wishNameInput.value = cleanName;
     }
 
-    buildCalendarICS();
+    buildGoogleCalendarLink();
   }
 
-  function buildCalendarICS() {
+  function buildGoogleCalendarLink() {
     const startDate = new Date(cfg.weddingDateISO);
-    const endDate = new Date(startDate.getTime() + 5 * 60 * 60 * 1000);
+    const endDate = new Date(startDate.getTime() + 6 * 60 * 60 * 1000);
     const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Undangan Adat Batak//ID",
-      "BEGIN:VEVENT",
-      `DTSTART:${fmt(startDate)}`,
-      `DTEND:${fmt(endDate)}`,
-      `SUMMARY:Pesta Unjuk ${cfg.couple.groom.shortName} & ${cfg.couple.bride.shortName}`,
-      `LOCATION:${cfg.primaryVenue.name}, ${cfg.primaryVenue.address}`,
-      `DESCRIPTION:Gokhon dohot Jou-jou Pernikahan Adat Batak Toba ${cfg.couple.groom.fullName} & ${cfg.couple.bride.fullName}. Horas!`,
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
+
+    const gcalParams = new URLSearchParams({
+      action: "TEMPLATE",
+      text: `Pemberkatan & Pesta Adat ${cfg.couple.groom.shortName} & ${cfg.couple.bride.shortName}`,
+      dates: `${fmt(startDate)}/${fmt(endDate)}`,
+      location: `${cfg.primaryVenue.name}, ${cfg.primaryVenue.address}`,
+      details: `Gokhon dohot Jou-jou Pernikahan Adat Batak Toba ${cfg.couple.groom.fullName} & ${cfg.couple.bride.fullName}. Lokasi: ${cfg.primaryVenue.mapDirectUrl}`
+    });
 
     const link = document.getElementById("calendar-link");
     if (link) {
-      link.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+      link.href = `https://calendar.google.com/calendar/render?${gcalParams.toString()}`;
     }
   }
 
