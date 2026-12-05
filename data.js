@@ -58,9 +58,9 @@ window.WEDDING_CONFIG = {
       titleBatak: "Pamasumasuon Parbagason",
       dateID: "Senin, 14 Desember 2026",
       dateBatak: "Ari Senin, 14 Desember 2026",
-      time: "08.30 – 10.30 WIB",
+      time: "09.00 – 11.00 WIB",
       venue: "GMI Pos-Pi Sei Deras",
-      address: "Desa Bilah, Kec. Bilah Hilir, Kab. Labuhan Batu, Prov. Sumatera Utara",
+      address: "Desa Bilah, Kec. Bilah Hilir, Kabupaten Labuhanbatu, Prov. Sumatera Utara",
       mapUrl: "https://maps.google.com/?q=2.186182,100.122162"
     },
     {
@@ -73,7 +73,7 @@ window.WEDDING_CONFIG = {
       dateBatak: "Ari Senin, 14 Desember 2026",
       time: "11.30 WIB – Selesai",
       venue: "Perum PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras",
-      address: "Desa Sei Tampang, Kecamatan Bilah Hilir, Kabupaten Labuhanbatu, Provinsi Sumatera Utara",
+      address: "Desa Sei Tampang, Kec. Bilah Hilir, Kabupaten Labuhanbatu, Prov. Sumatera Utara",
       mapUrl: "https://maps.app.goo.gl/4TtQy79PwCuP72887"
     }
   ],
@@ -181,7 +181,7 @@ window.I18N_COPY = {
     wishesSub: "Tuliskan doa atau ucapan terbaik untuk kedua mempelai",
     wishName: "Nama & Marga/Boru",
     wishOrigin: "Asal / Kekerabatan",
-    wishText: "Tulis ucapan atau doa restu...",
+    wishText: "Ucapan / Doa Restu",
     wishSubmit: "Kirim Ucapan",
     footerQuote: "“Sada songon daion mual, unang mardua songon daion tuak.”",
     footerMeaning: "Sehati sejiwa bagai jernihnya air mata air, teguh dalam kasih sepanjang masa.",
@@ -232,7 +232,7 @@ window.I18N_COPY = {
     wishesSub: "Surathon ma tangiang pasupasu tu pangoli dohot oroan",
     wishName: "Goar & Marga/Boru",
     wishOrigin: "Huta / Partuturon",
-    wishText: "Surathon pasupasu manang tangiang...",
+    wishText: "Pasupasu / Tangiang",
     wishSubmit: "Tongos Pasupasu",
     footerQuote: "“Sada songon daion mual, unang mardua songon daion tuak.”",
     footerMeaning: "Marsada ni roha di bagasan dame dohot holong saleleng ni lelengna.",

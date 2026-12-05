@@ -137,10 +137,6 @@
     if (customGuest && customGuest.trim()) {
       const cleanName = customGuest.trim();
       document.getElementById("guest-name-display").textContent = cleanName;
-      const rsvpNameInput = document.getElementById("rsvp-name");
-      const wishNameInput = document.getElementById("wish-name");
-      if (rsvpNameInput) rsvpNameInput.value = cleanName;
-      if (wishNameInput) wishNameInput.value = cleanName;
     }
 
     buildGoogleCalendarLink();
@@ -199,10 +195,17 @@
       ? cfg.primaryVenue.liveStreamLabelBatak
       : cfg.primaryVenue.liveStreamLabelID;
 
-    const wishTextarea = document.getElementById("wish-message");
-    if (wishTextarea) {
-      wishTextarea.placeholder = copy.wishText;
-    }
+    const placeholderMap = [
+      ["rsvp-name", copy.rsvpName],
+      ["rsvp-phone", copy.rsvpPhone],
+      ["wish-name", copy.wishName],
+      ["wish-origin", copy.wishOrigin],
+      ["wish-message", copy.wishText]
+    ];
+    placeholderMap.forEach(([id, text]) => {
+      const el = document.getElementById(id);
+      if (el && text) el.placeholder = text;
+    });
 
     // 1. Story Quote
     const storyQuoteEl = document.getElementById("story-quote-text");

@@ -264,30 +264,32 @@
             <div class="form-row">
               <div class="field">
                 <label for="rsvp-name" data-i18n="rsvpName">Nama Lengkap &amp; Marga/Boru</label>
-                <input id="rsvp-name" type="text" required placeholder="Contoh: Bpk. Mangihut Siregar" />
+                <input id="rsvp-name" type="text" required placeholder="Nama Lengkap &amp; Marga/Boru" />
               </div>
               <div class="field">
                 <label for="rsvp-phone" data-i18n="rsvpPhone">Nomor WhatsApp</label>
-                <input id="rsvp-phone" type="tel" required placeholder="0812xxxx" />
+                <input id="rsvp-phone" type="tel" required placeholder="Nomor WhatsApp" />
               </div>
             </div>
 
             <div class="form-row">
               <div class="field">
                 <label for="rsvp-relation" data-i18n="rsvpRelation">Partuturon / Kekerabatan</label>
-                <select id="rsvp-relation">
+                <select id="rsvp-relation" required>
+                  <option value="" disabled selected data-i18n="rsvpRelation">Partuturon / Kekerabatan</option>
                   <option value="Hula-hula">Hula-hula</option>
                   <option value="Tulang">Tulang / Bona Tulang</option>
                   <option value="Dongan Tubu">Dongan Tubu / Semarga</option>
                   <option value="Boru / Bere">Boru / Bere / Ibebere</option>
-                  <option value="Ale-ale / Sahabat" selected>Ale-ale / Sahabat / Rekan</option>
+                  <option value="Ale-ale / Sahabat">Ale-ale / Sahabat / Rekan</option>
                 </select>
               </div>
               <div class="field">
                 <label for="rsvp-count" data-i18n="rsvpGuests">Jumlah Hadir</label>
-                <select id="rsvp-count">
+                <select id="rsvp-count" required>
+                  <option value="" disabled selected data-i18n="rsvpGuests">Jumlah Hadir</option>
                   <option value="1">1 Orang</option>
-                  <option value="2" selected>2 Orang (Suami/Istri)</option>
+                  <option value="2">2 Orang (Suami/Istri)</option>
                   <option value="3">3 Orang</option>
                   <option value="4">4 Orang</option>
                   <option value="5">5+ Orang (Keluarga)</option>
@@ -345,17 +347,17 @@
             <div class="form-row">
               <div class="field">
                 <label for="wish-name" data-i18n="wishName">Nama &amp; Marga/Boru</label>
-                <input id="wish-name" type="text" required placeholder="Contoh: R. Simatupang &amp; Kel." />
+                <input id="wish-name" type="text" required placeholder="Nama &amp; Marga/Boru" />
               </div>
               <div class="field">
                 <label for="wish-origin" data-i18n="wishOrigin">Asal / Kekerabatan</label>
-                <input id="wish-origin" type="text" required placeholder="Contoh: Dongan Tubu • Medan" />
+                <input id="wish-origin" type="text" required placeholder="Asal / Kekerabatan" />
               </div>
             </div>
 
             <div class="field">
-              <label for="wish-message" data-i18n="wishText">Tulis ucapan atau doa restu...</label>
-              <textarea id="wish-message" rows="3" required placeholder="Tulis ucapan atau doa restu..."></textarea>
+              <label for="wish-message" data-i18n="wishText">Ucapan / Doa Restu</label>
+              <textarea id="wish-message" rows="3" required placeholder="Ucapan / Doa Restu"></textarea>
             </div>
 
             <button type="submit" class="btn-crimson-full" data-i18n="wishSubmit">Kirim Ucapan</button>
