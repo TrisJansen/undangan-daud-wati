@@ -5,7 +5,7 @@
 
 window.WEDDING_CONFIG = {
   // PIN khusus pemilik acara untuk mengakses halaman pembuat link tamu (buat-link.html)
-  ownerPin: "141226",
+  ownerPin: "111111",
 
   couple: {
     bride: {

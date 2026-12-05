@@ -171,10 +171,30 @@
       color: var(--bg-crimson);
       text-decoration: underline;
     }
-    .admin-divider {
-      margin: 28px 0 24px;
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 8px;
+      background: #f1e7d5;
+      margin-bottom: 20px;
+    }
+    .admin-tab-btn {
       border: 0;
-      border-top: 1.5px solid rgba(176, 124, 41, 0.45);
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .admin-tab-btn.active {
+      background: #6e141e;
+      color: #fbf7ee;
     }
     .rsvp-admin-head {
       display: flex;
@@ -366,10 +386,15 @@
           <button type="button" id="lock-studio-btn" class="btn-lock">Kunci Sesi</button>
         </div>
 
-        <div class="owner-head" style="margin-bottom: 18px;">
+        <div class="owner-head" style="margin-bottom: 16px;">
           <p class="section-eyebrow">STUDIO PENGANTIN • DAUD &amp; WATI</p>
-          <h1 class="section-title" style="color: var(--bg-crimson); font-size: 1.9rem;">Buat &amp; Kirim Link Undangan</h1>
-          <p>Isi nama tamu tujuan untuk membuat link khusus serta pesan pengantar WhatsApp.</p>
+          <h1 class="section-title" style="color: var(--bg-crimson); font-size: 1.9rem;">Panel Pemilik Undangan</h1>
+          <p>Kelola tautan undangan tamu dan pantau rekap konfirmasi kehadiran.</p>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Menu Admin Undangan">
+          <button type="button" class="admin-tab-btn active" data-admintab="link" role="tab" aria-selected="true">Buat Link Undangan</button>
+          <button type="button" class="admin-tab-btn" data-admintab="rsvp" role="tab" aria-selected="false">Rekap Konfirmasi Tamu</button>
         </div>
 
         <div id="panel-single" class="editorial-form">
@@ -412,10 +437,8 @@
           </div>
         </div>
 
-        <hr class="admin-divider" />
-
-        <!-- DAFTAR RSVP YANG SUDAH SUBMIT -->
-        <section aria-labelledby="rsvp-admin-title">
+        <!-- DAFTAR RSVP YANG SUDAH SUBMIT (TAB TERPISAH) -->
+        <section id="panel-rsvp" aria-labelledby="rsvp-admin-title" hidden>
           <div class="rsvp-admin-head">
             <div>
               <p class="section-eyebrow" style="margin-bottom: 2px;">REKAP KONFIRMASI TAMU</p>
@@ -672,6 +695,23 @@
       });
 
       document.getElementById("lock-studio-btn").addEventListener("click", lock);
+
+      // Admin top-level tabs (Buat Link Undangan vs Rekap Konfirmasi Tamu)
+      document.querySelectorAll(".admin-tab-btn").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.getAttribute("data-admintab");
+          document.querySelectorAll(".admin-tab-btn").forEach((t) => {
+            const isActive = t === tab;
+            t.classList.toggle("active", isActive);
+            t.setAttribute("aria-selected", String(isActive));
+          });
+          document.getElementById("panel-single").hidden = target !== "link";
+          document.getElementById("panel-rsvp").hidden = target !== "rsvp";
+          if (target === "rsvp") {
+            renderAdminRsvps();
+          }
+        });
+      });
 
       // WA Language switch
       document.querySelectorAll(".wa-lang-btn").forEach((btn) => {
