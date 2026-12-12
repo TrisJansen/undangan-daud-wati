@@ -4,17 +4,13 @@
   const cfg = window.WEDDING_CONFIG;
   const i18n = window.I18N_COPY;
   const art = window.BATAK_SVG;
+  const db = window.WeddingDB;
 
   let currentLang = "id";
   let isAudioPlaying = false;
   let audioCtx = null;
   let synthTimer = null;
   let customAudioEl = null;
-
-  const STORAGE_KEYS = {
-    rsvp: "batak_wedding_rsvp_v3",
-    wishes: "batak_wedding_wishes_v3"
-  };
 
   function escapeHTML(str) {
     return String(str)
@@ -403,28 +399,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     RSVP & WISHES STORAGE
+     RSVP & WISHES STORAGE (SUPABASE / LOCAL FALLBACK)
      ------------------------------------------------------------------------ */
-  function loadRSVPs() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.rsvp);
-      if (raw) return JSON.parse(raw);
-    } catch (_) {}
-    return [];
-  }
-
-  function loadWishes() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.wishes);
-      if (raw) return JSON.parse(raw);
-    } catch (_) {}
-    return cfg.initialWishes;
-  }
-
-  function renderWishes() {
+  async function renderWishes() {
     const feed = document.getElementById("wishes-feed");
     if (!feed) return;
-    const wishes = loadWishes();
+    let wishes = cfg.initialWishes;
+    try {
+      wishes = await db.fetchWishes();
+    } catch (_) {}
+
     feed.innerHTML = wishes
       .map(
         (w) => `
@@ -486,7 +470,7 @@
     });
 
     const rsvpForm = document.getElementById("rsvp-form");
-    rsvpForm?.addEventListener("submit", (e) => {
+    rsvpForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("rsvp-name").value.trim();
       const phone = document.getElementById("rsvp-phone").value.trim();
@@ -495,41 +479,51 @@
       const attendance = rsvpForm.querySelector('input[name="attendance"]:checked')?.value || "hadir";
       if (!name) return;
 
-      const list = loadRSVPs();
-      list.unshift({ name, phone, relation, count, attendance, ts: Date.now() });
-      try {
-        localStorage.setItem(STORAGE_KEYS.rsvp, JSON.stringify(list));
-      } catch (_) {}
+      const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
 
-      const fb = document.getElementById("rsvp-feedback");
-      if (fb) {
-        fb.hidden = false;
-        fb.textContent =
-          currentLang === "batak"
-            ? `Mauliate ${name}! Paboa haroro muna nunga disurat. Horas!`
-            : `Mauliate, ${name}! Konfirmasi kehadiran Anda telah kami catat. Horas!`;
+      try {
+        await db.createRsvp({ name, phone, relation, count, attendance });
+        const fb = document.getElementById("rsvp-feedback");
+        if (fb) {
+          fb.hidden = false;
+          fb.textContent =
+            currentLang === "batak"
+              ? `Mauliate ${name}! Paboa haroro muna nunga disurat. Horas!`
+              : `Mauliate, ${name}! Konfirmasi kehadiran Anda telah kami catat. Horas!`;
+        }
+        rsvpForm.reset();
+        showToast("Konfirmasi RSVP tersimpan!");
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal menyimpan RSVP, coba lagi.");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-      rsvpForm.reset();
-      showToast("Konfirmasi RSVP tersimpan!");
     });
 
     const wishForm = document.getElementById("wish-form");
-    wishForm?.addEventListener("submit", (e) => {
+    wishForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("wish-name").value.trim();
       const relation = document.getElementById("wish-origin").value.trim();
       const message = document.getElementById("wish-message").value.trim();
       if (!name || !message) return;
 
-      const wishes = loadWishes();
-      wishes.unshift({ name, relation: relation || "Tamu Undangan", message });
-      try {
-        localStorage.setItem(STORAGE_KEYS.wishes, JSON.stringify(wishes));
-      } catch (_) {}
+      const submitBtn = wishForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
 
-      renderWishes();
-      wishForm.reset();
-      showToast("Mauliate! Ucapan & doa terkirim.");
+      try {
+        await db.createWish({ name, relation: relation || "Tamu Undangan", message });
+        await renderWishes();
+        wishForm.reset();
+        showToast("Mauliate! Ucapan & doa terkirim.");
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal mengirim ucapan, coba lagi.");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 

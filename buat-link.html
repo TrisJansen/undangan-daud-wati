@@ -466,8 +466,8 @@
 
           <div id="rsvp-admin-list" class="rsvp-list" aria-live="polite"></div>
 
-          <p class="rsvp-storage-note">
-            Catatan: Daftar ini menampilkan RSVP yang tersimpan di penyimpanan browser (<code>localStorage</code>) pada domain ini.
+          <p id="rsvp-storage-note" class="rsvp-storage-note">
+            Memeriksa sumber data RSVP...
           </p>
         </section>
       </div>
@@ -477,13 +477,15 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="supabase-client.js"></script>
   <script>
     (function () {
       const cfg = window.WEDDING_CONFIG;
+      const db = window.WeddingDB;
       const SESSION_KEY = "batak_owner_unlocked_v1";
-      const RSVP_STORAGE_KEY = "batak_wedding_rsvp_v3";
       let waLang = "id";
       let rsvpFilter = "all";
+      let currentRsvpList = [];
 
       const pinGate = document.getElementById("pin-gate");
       const studio = document.getElementById("owner-studio");
@@ -611,28 +613,32 @@
         setAdminTab(initialTab === "rsvp" ? "rsvp" : "link");
       }
 
-      function loadRsvps() {
-        try {
-          const raw = localStorage.getItem(RSVP_STORAGE_KEY);
-          if (raw) return JSON.parse(raw);
-        } catch (_) {}
-        return [];
-      }
-
-      function saveRsvps(list) {
-        try {
-          localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(list));
-        } catch (_) {}
-      }
-
       function formatStatusLabel(status) {
         if (status === "hadir") return "Hadir";
         if (status === "virtual") return "Daring";
         return "Berhalangan";
       }
 
-      function renderAdminRsvps() {
-        const list = loadRsvps();
+      async function renderAdminRsvps() {
+        const listEl = document.getElementById("rsvp-admin-list");
+        const noteEl = document.getElementById("rsvp-storage-note");
+
+        if (noteEl) {
+          noteEl.textContent = db.isConfigured()
+            ? "Status Database: Terhubung ke Supabase (sinkronisasi online lintas perangkat)."
+            : "Status Database: Mode lokal (isi supabase.url & supabase.anonKey di data.js untuk koneksi Supabase).";
+        }
+
+        let list = [];
+        try {
+          list = await db.fetchRsvps();
+        } catch (err) {
+          console.error(err);
+          listEl.innerHTML = `<div class="rsvp-empty">Gagal memuat data dari Supabase. Periksa URL, anonKey, atau policy RLS.</div>`;
+          return;
+        }
+
+        currentRsvpList = list;
         const hadirList = list.filter((x) => x.attendance === "hadir");
         const virtualList = list.filter((x) => x.attendance === "virtual");
         const tidakList = list.filter((x) => x.attendance === "berhalangan");
@@ -647,7 +653,6 @@
           ? list.map((item, idx) => ({ item, idx }))
           : list.map((item, idx) => ({ item, idx })).filter((x) => x.item.attendance === rsvpFilter);
 
-        const listEl = document.getElementById("rsvp-admin-list");
         if (!filtered.length) {
           const emptyMsg = list.length === 0
             ? "Belum ada tamu yang melakukan submit RSVP."
@@ -678,7 +683,7 @@
                 <span>WA: ${phoneHtml}</span>
                 <span>&bull;</span>
                 <span>${escapeHTML(timeText)}</span>
-                <button type="button" class="btn-xs rsvp-del-btn" data-idx="${idx}" style="margin-left:auto;">Hapus</button>
+                <button type="button" class="btn-xs rsvp-del-btn" data-id="${escapeHTML(item.id || "")}" data-idx="${idx}" style="margin-left:auto;">Hapus</button>
               </div>
             </article>
           `;
@@ -718,7 +723,7 @@
       });
 
       window.addEventListener("storage", (e) => {
-        if (e.key === RSVP_STORAGE_KEY) {
+        if (e.key === db.STORAGE_KEYS.rsvp) {
           renderAdminRsvps();
         }
       });
@@ -757,21 +762,25 @@
         showToast("Daftar RSVP diperbarui");
       });
 
-      document.getElementById("rsvp-admin-list").addEventListener("click", (e) => {
+      document.getElementById("rsvp-admin-list").addEventListener("click", async (e) => {
         const delBtn = e.target.closest(".rsvp-del-btn");
         if (!delBtn) return;
+        const id = delBtn.getAttribute("data-id");
         const idx = Number(delBtn.getAttribute("data-idx"));
-        const list = loadRsvps();
-        if (idx >= 0 && idx < list.length) {
-          const removed = list.splice(idx, 1);
-          saveRsvps(list);
-          renderAdminRsvps();
-          showToast(`Data ${removed[0].name} dihapus`);
+        const targetItem = currentRsvpList[idx];
+
+        try {
+          await db.deleteRsvp(id, idx);
+          await renderAdminRsvps();
+          showToast(targetItem ? `Data ${targetItem.name} dihapus` : "Data RSVP dihapus");
+        } catch (err) {
+          console.error(err);
+          showToast("Gagal menghapus RSVP");
         }
       });
 
-      document.getElementById("export-rsvp-btn").addEventListener("click", () => {
-        const list = loadRsvps();
+      document.getElementById("export-rsvp-btn").addEventListener("click", async () => {
+        const list = currentRsvpList.length ? currentRsvpList : await db.fetchRsvps();
         const header = ["Nama", "Status", "Jumlah Orang", "Kekerabatan", "No WhatsApp"];
         const rows = list.map((r) => [
           r.name || "",

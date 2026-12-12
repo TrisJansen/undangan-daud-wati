@@ -7,6 +7,12 @@ window.WEDDING_CONFIG = {
   // PIN khusus pemilik acara untuk mengakses halaman pembuat link tamu (buat-link.html)
   ownerPin: "111111",
 
+  // Koneksi Supabase (isi Project URL dan anon public key dari Dashboard Supabase)
+  supabase: {
+    url: "",
+    anonKey: ""
+  },
+
   couple: {
     bride: {
       shortName: "Wati",
