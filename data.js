@@ -88,16 +88,20 @@ window.WEDDING_CONFIG = {
     name: "Perum PT Daya Labuhan Indah (PT DLI) Kebun Sei Deras",
     address: "Desa Sei Tampang, Kecamatan Bilah Hilir, Kabupaten Labuhanbatu, Provinsi Sumatera Utara",
     mapEmbedUrl: "https://www.openstreetmap.org/export/embed.html?bbox=100.104%2C2.346%2C100.124%2C2.362&layer=mapnik&marker=2.3541169%2C100.1143176",
-    mapDirectUrl: "https://maps.app.goo.gl/4TtQy79PwCuP72887",
-    liveStreamUrl: "https://youtube.com",
-    liveStreamLabelID: "Live Streaming Pemberkatan",
-    liveStreamLabelBatak: "Siaran Langsung Pamasumasuon"
+    mapDirectUrl: "https://maps.app.goo.gl/4TtQy79PwCuP72887"
   },
 
   storyQuote: {
     id: "Tidak ada yang spesial dalam cerita kami. Tapi kami sangat spesial untuk satu sama lain. Dan Kami bersyukur, dipertemukan Tuhan di waktu terbaik. Kini kami menanti hari istimewa kami.",
     batak: "Ndang adong na marimbar di barita nami. Alai mansai arga do hami sada tu sada. Jala mandok mauliate do hami, dipajumpang Tuhan di tingki na dumenggan. Nuaeng managam ari na marmulia i ma hami."
   },
+
+  storyPhotos: [
+    "assets/story-1.jpg",
+    "assets/story-2.jpg",
+    "assets/story-3.jpg",
+    "assets/story-4.jpg"
+  ],
 
   gifts: {
     accounts: [

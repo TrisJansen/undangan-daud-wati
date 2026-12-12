@@ -125,7 +125,6 @@
     document.getElementById("primary-venue-name").textContent = cfg.primaryVenue.name;
     document.getElementById("primary-venue-address").textContent = cfg.primaryVenue.address;
     document.getElementById("primary-map-link").href = cfg.primaryVenue.mapDirectUrl;
-    document.getElementById("livestream-link").href = cfg.primaryVenue.liveStreamUrl;
     document.getElementById("venue-map-iframe").src = cfg.primaryVenue.mapEmbedUrl;
 
     const params = new URLSearchParams(window.location.search);
@@ -187,9 +186,6 @@
     document.getElementById("groom-child-order").textContent = isBatak
       ? cfg.couple.groom.childOrderBatak
       : cfg.couple.groom.childOrder;
-    document.getElementById("livestream-label").textContent = isBatak
-      ? cfg.primaryVenue.liveStreamLabelBatak
-      : cfg.primaryVenue.liveStreamLabelID;
 
     const placeholderMap = [
       ["rsvp-name", copy.rsvpName],
@@ -203,10 +199,23 @@
       if (el && text) el.placeholder = text;
     });
 
-    // 1. Story Quote
+    // 1. Story Quote & Photos
     const storyQuoteEl = document.getElementById("story-quote-text");
     if (storyQuoteEl && cfg.storyQuote) {
       storyQuoteEl.textContent = isBatak ? cfg.storyQuote.batak : cfg.storyQuote.id;
+    }
+
+    const storyGalleryEl = document.getElementById("story-gallery");
+    if (storyGalleryEl && Array.isArray(cfg.storyPhotos)) {
+      storyGalleryEl.innerHTML = cfg.storyPhotos
+        .map(
+          (src, idx) => `
+          <figure class="story-photo-card">
+            <img src="${escapeHTML(src)}" alt="Foto kenangan ${escapeHTML(cfg.couple.groom.shortName)} dan ${escapeHTML(cfg.couple.bride.shortName)} ${idx + 1}" loading="lazy" />
+          </figure>
+        `
+        )
+        .join("");
     }
 
     // 2. Events Stack
