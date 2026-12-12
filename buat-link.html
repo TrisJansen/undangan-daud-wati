@@ -230,14 +230,9 @@
     }
     .rsvp-summary-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 14px;
-    }
-    @media (min-width: 520px) {
-      .rsvp-summary-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
     }
     .rsvp-stat-box {
       background: #f5ede0;
@@ -452,7 +447,6 @@
 
           <div class="rsvp-summary-grid">
             <div class="rsvp-stat-box"><strong id="adm-hadir">0</strong><span>Hadir</span></div>
-            <div class="rsvp-stat-box"><strong id="adm-virtual">0</strong><span>Daring</span></div>
             <div class="rsvp-stat-box"><strong id="adm-tidak">0</strong><span>Berhalangan</span></div>
             <div class="rsvp-stat-box"><strong id="adm-total-orang">0</strong><span>Total Orang</span></div>
           </div>
@@ -460,7 +454,6 @@
           <div class="rsvp-filter-row" role="group" aria-label="Filter Status RSVP">
             <button type="button" class="rsvp-filter-btn active" data-filter="all">Semua</button>
             <button type="button" class="rsvp-filter-btn" data-filter="hadir">Hadir</button>
-            <button type="button" class="rsvp-filter-btn" data-filter="virtual">Daring</button>
             <button type="button" class="rsvp-filter-btn" data-filter="berhalangan">Berhalangan</button>
           </div>
 
@@ -640,12 +633,10 @@
 
         currentRsvpList = list;
         const hadirList = list.filter((x) => x.attendance === "hadir");
-        const virtualList = list.filter((x) => x.attendance === "virtual");
         const tidakList = list.filter((x) => x.attendance === "berhalangan");
         const totalOrang = hadirList.reduce((sum, x) => sum + Number(x.count || 1), 0);
 
         document.getElementById("adm-hadir").textContent = hadirList.length;
-        document.getElementById("adm-virtual").textContent = virtualList.length;
         document.getElementById("adm-tidak").textContent = tidakList.length;
         document.getElementById("adm-total-orang").textContent = totalOrang;
 
