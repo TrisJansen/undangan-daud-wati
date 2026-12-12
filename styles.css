@@ -1521,7 +1521,7 @@ body.cover-locked {
    12. FOOTER, BOTTOM NAV DOCK & TOAST
    ========================================================================== */
 .footer {
-  padding: 44px 20px 98px;
+  padding: 44px 20px 124px;
   text-align: center;
   background: #4e0f17;
   color: var(--ivory);
@@ -1575,6 +1575,14 @@ body.cover-locked {
   box-shadow: 0 12px 30px rgba(42, 24, 20, 0.18);
   backdrop-filter: blur(10px);
   max-width: calc(100vw - 24px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+body.is-typing .bottom-nav,
+body:has(input:focus, textarea:focus, select:focus) .bottom-nav {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(20px);
 }
 
 @media (min-width: 1024px) {

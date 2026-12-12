@@ -191,7 +191,7 @@
       ["rsvp-name", copy.rsvpName],
       ["rsvp-phone", copy.rsvpPhone],
       ["wish-name", copy.wishName],
-      ["wish-origin", copy.wishOrigin],
+      ["wish-origin", `${copy.wishOrigin} (Opsional)`],
       ["wish-message", copy.wishText]
     ];
     placeholderMap.forEach(([id, text]) => {
@@ -519,13 +519,37 @@
       }
     });
 
+    // Hide floating bottom nav while typing on mobile keyboards
+    document.addEventListener("focusin", (e) => {
+      if (e.target && e.target.matches("input, textarea, select")) {
+        document.body.classList.add("is-typing");
+      }
+    });
+    document.addEventListener("focusout", () => {
+      setTimeout(() => {
+        const active = document.activeElement;
+        if (!active || !active.matches("input, textarea, select")) {
+          document.body.classList.remove("is-typing");
+        }
+      }, 120);
+    });
+
     const wishForm = document.getElementById("wish-form");
     wishForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("wish-name").value.trim();
       const relation = document.getElementById("wish-origin").value.trim();
       const message = document.getElementById("wish-message").value.trim();
-      if (!name || !message) return;
+      if (!name) {
+        document.getElementById("wish-name")?.focus();
+        showToast("Mohon isi Nama terlebih dahulu.");
+        return;
+      }
+      if (!message) {
+        document.getElementById("wish-message")?.focus();
+        showToast("Mohon isi Ucapan terlebih dahulu.");
+        return;
+      }
 
       const submitBtn = wishForm.querySelector('button[type="submit"]');
       if (submitBtn) submitBtn.disabled = true;
