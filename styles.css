@@ -1472,6 +1472,14 @@ body.cover-locked {
   line-height: 1.5;
 }
 
+.wish-empty {
+  margin: 0;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  padding: 12px 0;
+}
+
 /* ==========================================================================
    12. FOOTER, BOTTOM NAV DOCK & TOAST
    ========================================================================== */

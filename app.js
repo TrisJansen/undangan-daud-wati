@@ -404,10 +404,18 @@
   async function renderWishes() {
     const feed = document.getElementById("wishes-feed");
     if (!feed) return;
-    let wishes = cfg.initialWishes;
+    let wishes = [];
     try {
       wishes = await db.fetchWishes();
     } catch (_) {}
+
+    if (!wishes.length) {
+      const emptyText = currentLang === "batak"
+        ? "Ndang adong dope pasupasu. Surathon ma tangiang na parjolo tu pengantin."
+        : "Belum ada ucapan. Jadilah yang pertama menuliskan doa & ucapan untuk kedua mempelai.";
+      feed.innerHTML = `<p class="wish-empty">${emptyText}</p>`;
+      return;
+    }
 
     feed.innerHTML = wishes
       .map(

@@ -121,23 +121,7 @@ window.WEDDING_CONFIG = {
     }
   },
 
-  initialWishes: [
-    {
-      name: "Kel. Besar Marga Simanjuntak",
-      relation: "Hula-hula • Medan",
-      message: "Sahat-sahat ni solu ma tu bontean, leleng ma hamu mangolu, sahat tu parhorasan, sahat tu panggabean. Tuhan memberkati Daud dan Wati."
-    },
-    {
-      name: "Togar Napitupulu",
-      relation: "Sahabat • Jakarta",
-      message: "Selamat menempuh hidup baru Daud dan Wati! Semoga selalu kompak, saling menguatkan, dan bahagia selalu sampai tua."
-    },
-    {
-      name: "Marlina br. Simamora",
-      relation: "Dongan Tubu • Bandung",
-      message: "Turut bersukacita dari Bandung. Selamat menyambut hari pemberkatan dan pesta adat di bulan Desember!"
-    }
-  ],
+  initialWishes: [],
 
   audio: {
     customMp3Url: "assets/lagu-pernikahan.m4a",

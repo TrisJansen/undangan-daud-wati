@@ -119,14 +119,11 @@
     },
 
     async fetchWishes() {
-      const defaults = (window.WEDDING_CONFIG && window.WEDDING_CONFIG.initialWishes) || [];
       if (!isConfigured()) {
-        return readLocal(STORAGE_KEYS.wishes, defaults);
+        return readLocal(STORAGE_KEYS.wishes, []);
       }
       const rows = await sbFetch("wishes?select=*&order=created_at.desc");
-      if (!Array.isArray(rows) || rows.length === 0) {
-        return defaults;
-      }
+      if (!Array.isArray(rows)) return [];
       return rows.map((r) => ({
         id: r.id,
         name: r.name,
@@ -137,8 +134,7 @@
 
     async createWish(entry) {
       if (!isConfigured()) {
-        const defaults = (window.WEDDING_CONFIG && window.WEDDING_CONFIG.initialWishes) || [];
-        const list = readLocal(STORAGE_KEYS.wishes, defaults);
+        const list = readLocal(STORAGE_KEYS.wishes, []);
         list.unshift(entry);
         writeLocal(STORAGE_KEYS.wishes, list);
         return entry;
