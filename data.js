@@ -9,8 +9,8 @@ window.WEDDING_CONFIG = {
 
   // Koneksi Supabase (isi Project URL dan anon public key dari Dashboard Supabase)
   supabase: {
-    url: "",
-    anonKey: ""
+    url: "https://idlgirazsihxdyckhnyg.supabase.co",
+    anonKey: "sb_publishable_WEWhe4wsHcSGR_bPRkMfQw_T8bdHe4I"
   },
 
   couple: {

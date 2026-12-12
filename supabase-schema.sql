@@ -23,11 +23,16 @@ CREATE TABLE IF NOT EXISTS public.wishes (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
--- 3. Aktifkan Row Level Security (RLS)
+-- 3. Berikan hak akses skema & tabel untuk role anon / authenticated
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, DELETE ON public.rsvps TO anon, authenticated;
+GRANT SELECT, INSERT ON public.wishes TO anon, authenticated;
+
+-- 4. Aktifkan Row Level Security (RLS)
 ALTER TABLE public.rsvps ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.wishes ENABLE ROW LEVEL SECURITY;
 
--- 4. Policy akses publik (anon) untuk form undangan & panel admin statis
+-- 5. Policy akses publik (anon) untuk form undangan & panel admin statis
 DROP POLICY IF EXISTS "Allow public insert rsvps" ON public.rsvps;
 CREATE POLICY "Allow public insert rsvps"
   ON public.rsvps FOR INSERT TO anon

@@ -25,14 +25,14 @@
 
   async function sbFetch(path, options = {}) {
     const { url, anonKey } = getConfig();
-    const headers = Object.assign(
-      {
-        apikey: anonKey,
-        Authorization: `Bearer ${anonKey}`,
-        "Content-Type": "application/json"
-      },
-      options.headers || {}
-    );
+    const baseHeaders = {
+      apikey: anonKey,
+      "Content-Type": "application/json"
+    };
+    if (anonKey.startsWith("eyJ")) {
+      baseHeaders.Authorization = `Bearer ${anonKey}`;
+    }
+    const headers = Object.assign(baseHeaders, options.headers || {});
 
     const res = await fetch(`${url}/rest/v1/${path}`, Object.assign({}, options, { headers }));
     if (!res.ok) {
